@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>CineScale — Premier Cinema Ticketing & Seat Reservation</title>
+  <meta name="description" content="CineScale Online Cinema Ticketing Platform - Architectural Dark Luxury Ticketing Experience powered by Obsidian Reserve Design System."/>
+  
+  <!-- Fonts & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "tertiary": "#bdc7d9",
+            "on-primary-fixed": "#40000c",
+            "primary-fixed-dim": "#ffb3b6",
+            "on-tertiary": "#27313f",
+            "on-primary-fixed-variant": "#920028",
+            "primary-container": "#e11d48",
+            "surface-tint": "#ffb3b6",
+            "tertiary-fixed": "#d9e3f6",
+            "on-background": "#dfe2ee",
+            "secondary-container": "#d97707",
+            "error": "#ffb4ab",
+            "inverse-primary": "#be0037",
+            "error-container": "#93000a",
+            "primary": "#ffb3b6",
+            "surface-dim": "#0f131c",
+            "tertiary-fixed-dim": "#bdc7d9",
+            "on-surface-variant": "#e5bdbe",
+            "on-tertiary-container": "#fbfaff",
+            "inverse-on-surface": "#2c3039",
+            "on-tertiary-fixed": "#121c2a",
+            "on-tertiary-fixed-variant": "#3d4756",
+            "primary-fixed": "#ffdada",
+            "on-primary-container": "#fffaf9",
+            "on-primary": "#68001a",
+            "on-surface": "#dfe2ee",
+            "tertiary-container": "#6a7485",
+            "on-secondary": "#4d2600",
+            "surface-container-low": "#181c24",
+            "surface-container-lowest": "#0a0e16",
+            "secondary-fixed": "#ffdcc3",
+            "secondary": "#ffb77d",
+            "on-secondary-container": "#432100",
+            "background": "#0f131c",
+            "on-error": "#690005",
+            "secondary-fixed-dim": "#ffb77d",
+            "surface-container-highest": "#31353e",
+            "on-secondary-fixed-variant": "#6e3900",
+            "surface-variant": "#31353e",
+            "on-secondary-fixed": "#2f1500",
+            "outline": "#ac8889",
+            "surface": "#0f131c",
+            "outline-variant": "#5c3f40",
+            "surface-bright": "#353942",
+            "surface-container-high": "#262a33",
+            "on-error-container": "#ffdad6",
+            "surface-container": "#1c2028",
+            "inverse-surface": "#dfe2ee"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          spacing: {
+            "margin": "3rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "gutter-mobile": "1rem",
+            "margin-mobile": "1rem"
+          },
+          fontFamily: {
+            "sans": ["Inter", "sans-serif"],
+            "mono": ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Local Custom Styles -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="bg-surface font-sans text-on-surface antialiased min-h-screen flex flex-col">
+
+  <!-- ========================================================================
+       1. Top Navigation Bar (Header)
+       ======================================================================== -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl border-b border-surface-container-high">
+    <div class="h-20 w-full px-margin-mobile md:px-margin flex items-center justify-between gap-space-md">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-space-sm cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center font-bold text-on-primary-container text-sm tracking-tighter">
+          CS
+        </div>
+        <span class="font-bold text-xl uppercase tracking-widest text-on-surface">CineScale</span>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-space-lg">
+        <a class="font-medium text-sm text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors" href="movies.html">Now Showing</a>
+        <a class="px-space-sm py-space-xs transition-colors bg-primary-container text-on-primary-container font-medium text-sm rounded" href="index.html">Seat Selection</a>
+        <a class="font-medium text-sm text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors" href="concessions.html">F&B Combos</a>
+        <a class="font-medium text-sm text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors" href="checkout.html">Checkout</a>
+      </nav>
+
+      <!-- Right Utility Actions -->
+      <div class="flex items-center gap-space-md">
+        <!-- Location Picker -->
+        <div class="hidden md:flex items-center gap-space-xs px-space-sm py-space-xs bg-surface-container-low border border-surface-container-high rounded cursor-pointer text-on-surface">
+          <span class="material-symbols-outlined text-[18px] text-secondary">location_on</span>
+          <span class="text-xs font-medium">Ho Chi Minh City</span>
+          <span class="material-symbols-outlined text-[16px] text-tertiary">expand_more</span>
+        </div>
+
+        <!-- Search Input -->
+        <div class="hidden sm:flex items-center bg-surface-container-lowest border border-surface-container-high rounded px-space-sm py-space-xs">
+          <span class="material-symbols-outlined text-[18px] text-tertiary mr-space-xs">search</span>
+          <input class="bg-transparent border-0 text-xs text-on-surface placeholder:text-tertiary focus:outline-none w-32 xl:w-48" placeholder="Search film, cinema..." type="text"/>
+        </div>
+
+        <!-- Sign In Button -->
+        <button class="bg-primary-container text-on-primary-container hover:bg-primary-container/90 text-xs font-semibold px-space-md py-space-xs rounded transition-colors flex items-center justify-center">
+          Sign In
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. Main Content Container
+       ======================================================================== -->
+  <main class="w-full pt-20 bg-surface flex-grow">
+    
+    <!-- 2.1 Hero Movie Showcase Banner -->
+    <section class="relative w-full -mt-20 overflow-hidden bg-surface-container-lowest min-h-[580px] lg:min-h-[640px] flex items-end">
+      <!-- Background Image with Depth Gradients -->
+      <div class="absolute inset-0 w-full h-full">
+        <img alt="Dune Part Two Cinematic Background" class="w-full h-full object-cover object-center opacity-60 scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWv-jOnuAXkTIAfimkbPAwh6hqwYQIsyYCIDqMlFH4cyBN4buvoms4Qnikb2DeDTRltX4Bb2Fm8IBbDjdXrK9UK3_TwgXINFSLQ7bkx0CycNCyFekFPLjvtJ1o9NwPT8E7DZYqHwie-2p521uC3uWbYjT3hmKeTJMJBnlZPqKm9-5fh6VWNQCRCoQAVsw0WIN_6UGf1nb6yrLYMZQ66D3Je-vtXbp1IFY3Ua1sNuyrgHlYSozRIRIt"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/65 to-surface/20"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/40 to-transparent"></div>
+      </div>
+
+      <!-- Hero Details Content -->
+      <div class="relative z-10 w-full px-margin-mobile md:px-margin pt-36 pb-space-xl flex flex-col justify-end">
+        <div class="max-w-4xl flex flex-col gap-space-md">
+          
+          <!-- Badges & Format Spec -->
+          <div class="flex flex-wrap items-center gap-space-sm text-tertiary">
+            <span class="px-2 py-0.5 rounded bg-primary-container/20 text-primary text-[10px] font-bold uppercase tracking-widest border border-primary/30">T16</span>
+            <span class="px-2.5 py-0.5 rounded bg-surface-container-high text-on-surface text-[11px] font-medium uppercase tracking-wider">166 mins</span>
+            <span class="px-2.5 py-0.5 rounded bg-surface-container-high text-on-surface text-[11px] font-medium uppercase tracking-wider">IMAX 2D</span>
+            <span class="px-2.5 py-0.5 rounded bg-surface-container-high text-on-surface text-[11px] font-medium uppercase tracking-wider">Dolby Atmos</span>
+            <span class="px-2.5 py-0.5 rounded bg-surface-container-high text-secondary text-[11px] font-bold uppercase tracking-wider">Laser 4K</span>
+            <span class="hidden sm:inline-block text-tertiary text-xs">•</span>
+            <span class="hidden sm:inline-block text-tertiary text-xs">Premiere Showing</span>
+          </div>
+
+          <!-- Movie Title -->
+          <h1 class="text-4xl md:text-5xl font-extrabold text-on-surface uppercase tracking-tight">
+            DUNE: PART TWO
+          </h1>
+
+          <!-- Synopsis snippet -->
+          <p class="text-base text-tertiary max-w-2xl line-clamp-2 leading-relaxed">
+            Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family, facing a choice between love and the fate of the known universe.
+          </p>
+
+          <!-- Director & Cast metadata -->
+          <div class="flex items-center gap-space-xs text-tertiary text-xs">
+            <span class="text-on-surface font-semibold tracking-wider uppercase">Dir. Denis Villeneuve</span>
+            <span>•</span>
+            <span class="text-tertiary">Timothée Chalamet, Zendaya, Rebecca Ferguson, Austin Butler</span>
+          </div>
+
+          <!-- Action CTAs -->
+          <div class="flex flex-wrap items-center gap-space-md pt-space-xs">
+            <a class="px-space-lg py-2.5 rounded bg-primary-container text-on-primary-container hover:bg-primary-container/90 transition-all text-sm font-semibold flex items-center gap-space-xs shadow-md" href="#booking-matrix">
+              <span class="material-symbols-outlined text-[18px]">confirmation_number</span>
+              <span>Reserve Seats Now</span>
+            </a>
+            <button class="px-space-lg py-2.5 rounded bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-all text-sm font-medium flex items-center gap-space-xs" type="button" onclick="alert('Viewing official theatrical trailer...')">
+              <span class="material-symbols-outlined text-[18px] text-secondary">play_circle</span>
+              <span>Watch Trailer</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.2 Screening Schedule & Showtime Selection Section -->
+    <section class="w-full bg-surface-container-lowest px-margin-mobile md:px-margin py-space-lg border-y border-surface-container-high" id="schedule">
+      <div class="flex flex-col gap-space-md">
+        
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+          <div>
+            <span class="text-primary text-[11px] font-bold uppercase tracking-widest block">Screening Schedule</span>
+            <h2 class="text-xl font-bold text-on-surface">Select Date & Showtime Slot</h2>
+          </div>
+          <div class="flex items-center gap-space-xs text-tertiary text-xs">
+            <span class="material-symbols-outlined text-[16px] text-secondary">schedule</span>
+            <span>Timezone: Indochina Time (ICT, UTC+7)</span>
+          </div>
+        </div>
+
+        <!-- Horizontal Date Picker Tabs -->
+        <div class="flex items-center gap-space-sm overflow-x-auto pb-space-xs no-scrollbar">
+          <!-- Thu 22 Oct (Active by default) -->
+          <button class="date-picker-btn flex flex-col items-center justify-center min-w-[84px] py-2.5 px-3 rounded bg-primary-container text-on-primary-container shadow-md transition-all cursor-pointer" type="button" data-day="Thu" data-date="22" data-month="Oct">
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-on-primary-container/80">Thu</span>
+            <span class="text-lg font-bold">22</span>
+            <span class="text-[10px] uppercase">Oct</span>
+          </button>
+          <!-- Fri 23 Oct -->
+          <button class="date-picker-btn flex flex-col items-center justify-center min-w-[84px] py-2.5 px-3 rounded bg-surface-container text-tertiary hover:text-on-surface hover:bg-surface-container-high transition-colors cursor-pointer" type="button" data-day="Fri" data-date="23" data-month="Oct">
+            <span class="text-[10px] font-semibold uppercase tracking-wider">Fri</span>
+            <span class="text-lg font-semibold text-on-surface">23</span>
+            <span class="text-[10px] uppercase">Oct</span>
+          </button>
+          <!-- Sat 24 Oct (Weekend) -->
+          <button class="date-picker-btn flex flex-col items-center justify-center min-w-[84px] py-2.5 px-3 rounded bg-surface-container text-tertiary hover:text-on-surface hover:bg-surface-container-high transition-colors cursor-pointer" type="button" data-day="Sat" data-date="24" data-month="Oct">
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-secondary">Sat</span>
+            <span class="text-lg font-semibold text-on-surface">24</span>
+            <span class="text-[10px] uppercase">Oct</span>
+          </button>
+          <!-- Sun 25 Oct (Weekend) -->
+          <button class="date-picker-btn flex flex-col items-center justify-center min-w-[84px] py-2.5 px-3 rounded bg-surface-container text-tertiary hover:text-on-surface hover:bg-surface-container-high transition-colors cursor-pointer" type="button" data-day="Sun" data-date="25" data-month="Oct">
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-secondary">Sun</span>
+            <span class="text-lg font-semibold text-on-surface">25</span>
+            <span class="text-[10px] uppercase">Oct</span>
+          </button>
+          <!-- Mon 26 Oct -->
+          <button class="date-picker-btn flex flex-col items-center justify-center min-w-[84px] py-2.5 px-3 rounded bg-surface-container text-tertiary hover:text-on-surface hover:bg-surface-container-high transition-colors cursor-pointer" type="button" data-day="Mon" data-date="26" data-month="Oct">
+            <span class="text-[10px] font-semibold uppercase tracking-wider">Mon</span>
+            <span class="text-lg font-semibold text-on-surface">26</span>
+            <span class="text-[10px] uppercase">Oct</span>
+          </button>
+          <!-- Tue 27 Oct -->
+          <button class="date-picker-btn flex flex-col items-center justify-center min-w-[84px] py-2.5 px-3 rounded bg-surface-container text-tertiary hover:text-on-surface hover:bg-surface-container-high transition-colors cursor-pointer" type="button" data-day="Tue" data-date="27" data-month="Oct">
+            <span class="text-[10px] font-semibold uppercase tracking-wider">Tue</span>
+            <span class="text-lg font-semibold text-on-surface">27</span>
+            <span class="text-[10px] uppercase">Oct</span>
+          </button>
+        </div>
+
+        <!-- Filter Toolbar -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm bg-surface-container-low p-space-sm rounded border border-surface-container-high">
+          <div class="flex items-center justify-between px-space-md py-2 rounded bg-surface-container text-on-surface text-xs">
+            <div class="flex items-center gap-space-xs truncate">
+              <span class="material-symbols-outlined text-[16px] text-tertiary">theaters</span>
+              <span class="truncate">Grand Hall 01 - IMAX Laser</span>
+            </div>
+            <span class="material-symbols-outlined text-[16px] text-tertiary">arrow_drop_down</span>
+          </div>
+          <div class="flex items-center justify-between px-space-md py-2 rounded bg-surface-container text-on-surface text-xs">
+            <div class="flex items-center gap-space-xs truncate">
+              <span class="material-symbols-outlined text-[16px] text-tertiary">subtitles</span>
+              <span class="truncate">English • Vietnamese Subtitles</span>
+            </div>
+            <span class="material-symbols-outlined text-[16px] text-tertiary">arrow_drop_down</span>
+          </div>
+          <div class="flex items-center justify-between px-space-md py-2 rounded bg-surface-container text-on-surface text-xs">
+            <div class="flex items-center gap-space-xs truncate">
+              <span class="material-symbols-outlined text-[16px] text-tertiary">view_carousel</span>
+              <span class="truncate">Experience: IMAX 2D Laser</span>
+            </div>
+            <span class="material-symbols-outlined text-[16px] text-tertiary">arrow_drop_down</span>
+          </div>
+        </div>
+
+        <!-- Showtime Selection Pills -->
+        <div class="flex flex-wrap items-center gap-space-sm pt-space-xs">
+          <!-- 14:30 - Hall 1 -->
+          <button id="st-1430" class="showtime-btn group flex flex-col px-space-md py-2 rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left cursor-pointer border border-surface-container-high" type="button" data-time="14:30" data-hall="Hall 1" data-format="Standard 2D" data-surcharge="0" data-default-status="Almost Full">
+            <div class="flex items-center justify-between gap-space-md">
+              <span class="text-sm font-semibold text-on-surface">14:30</span>
+              <span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+            </div>
+            <span class="showtime-badge text-[10px] text-tertiary">Hall 1 • Almost Full</span>
+          </button>
+
+          <!-- 17:15 - IMAX Laser (Default Active) -->
+          <button id="st-1715" class="showtime-btn flex flex-col px-space-md py-2 rounded bg-primary-container text-on-primary-container shadow-md text-left cursor-pointer" type="button" data-time="17:15" data-hall="Grand Hall 01" data-format="IMAX Laser" data-surcharge="2.00" data-default-status="Selected">
+            <div class="flex items-center justify-between gap-space-md">
+              <span class="text-sm font-bold text-on-primary-container">17:15</span>
+              <span class="material-symbols-outlined text-[16px] text-on-primary-container">check_circle</span>
+            </div>
+            <span class="showtime-badge text-[10px] text-on-primary-container/90">IMAX Laser • Selected</span>
+          </button>
+
+          <!-- 19:45 - Hall 3 -->
+          <button id="st-1945" class="showtime-btn group flex flex-col px-space-md py-2 rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left cursor-pointer border border-surface-container-high" type="button" data-time="19:45" data-hall="Hall 3" data-format="Standard 2D" data-surcharge="0" data-default-status="Available">
+            <div class="flex items-center justify-between gap-space-md">
+              <span class="text-sm font-semibold text-on-surface">19:45</span>
+              <span class="w-2 h-2 rounded-full bg-tertiary"></span>
+            </div>
+            <span class="showtime-badge text-[10px] text-tertiary">Hall 3 • Available</span>
+          </button>
+
+          <!-- 21:00 - IMAX Laser -->
+          <button id="st-2100" class="showtime-btn group flex flex-col px-space-md py-2 rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left cursor-pointer border border-surface-container-high" type="button" data-time="21:00" data-hall="Grand Hall 01" data-format="IMAX Laser" data-surcharge="2.00" data-default-status="Available">
+            <div class="flex items-center justify-between gap-space-md">
+              <span class="text-sm font-semibold text-on-surface">21:00</span>
+              <span class="w-2 h-2 rounded-full bg-tertiary"></span>
+            </div>
+            <span class="showtime-badge text-[10px] text-tertiary">IMAX Laser • Available</span>
+          </button>
+
+          <!-- 22:30 - Hall 2 Late Night -->
+          <button id="st-2230" class="showtime-btn group flex flex-col px-space-md py-2 rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left cursor-pointer border border-surface-container-high" type="button" data-time="22:30" data-hall="Hall 2" data-format="Dolby Atmos" data-surcharge="1.00" data-default-status="Late Night">
+            <div class="flex items-center justify-between gap-space-md">
+              <span class="text-sm font-semibold text-on-surface">22:30</span>
+              <span class="w-2 h-2 rounded-full bg-surface-container-highest"></span>
+            </div>
+            <span class="showtime-badge text-[10px] text-tertiary">Hall 2 • Late Night</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2.3 Interactive Auditorium Seating Map & Booking Summary Section -->
+    <section class="w-full px-margin-mobile md:px-margin py-space-xl bg-surface" id="booking-matrix">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+        
+        <!-- Left 8 Columns: Cinema Seat Matrix -->
+        <div class="lg:col-span-8 flex flex-col bg-surface-container-lowest p-space-md md:p-space-lg rounded border border-surface-container-high shadow-sm">
+          
+          <!-- Screen Visualizer Arc -->
+          <div class="flex flex-col items-center w-full mb-space-xl">
+            <div class="w-4/5 max-w-lg h-10 relative flex items-center justify-center">
+              <svg class="w-full h-full overflow-visible" fill="none" preserveaspectratio="none" viewbox="0 0 400 30">
+                <path d="M 10 25 Q 200 2 390 25" stroke="#bdc7d9" stroke-linecap="round" stroke-opacity="0.7" stroke-width="3"></path>
+                <path d="M 20 28 Q 200 8 380 28" stroke="#ffb3b6" stroke-linecap="round" stroke-opacity="0.3" stroke-width="1"></path>
+              </svg>
+              <div class="absolute -bottom-4 w-3/4 h-6 bg-gradient-to-b from-primary/15 to-transparent blur-md pointer-events-none"></div>
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-tertiary mt-1">Curved IMAX Dual-Laser Screen</span>
+          </div>
+
+          <!-- Seating Grid -->
+          <div class="w-full overflow-x-auto pb-space-md" id="seating-matrix-container">
+            <div class="min-w-[600px] flex flex-col gap-2 items-center">
+              
+              <!-- ROW A (Standard) -->
+              <div class="flex items-center gap-3">
+                <span class="w-4 text-xs font-semibold text-tertiary text-center">A</span>
+                <!-- Left 3 -->
+                <div class="flex items-center gap-1.5">
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="A01" data-row="A" data-num="01" data-type="standard" title="Seat A01"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="A02" data-row="A" data-num="02" data-type="standard" title="Seat A02"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="A03" data-row="A" data-num="03" data-type="standard" title="Seat A03"></button>
+                </div>
+                <!-- Aisle Spacer -->
+                <div class="w-4"></div>
+                <!-- Center 8 -->
+                <div class="flex items-center gap-1.5">
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="A04" data-row="A" data-num="04" data-type="standard" title="Seat A04"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="A05" data-row="A" data-num="05" data-type="standard" title="Seat A05"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="A06" data-row="A" data-num="06" data-type="standard" title="Seat A06"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="A07" data-row="A" data-num="07" data-type="standard" title="Seat A07"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="A08" data-row="A" data-num="08" data-type="standard" title="Seat A08"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="A09" data-row="A" data-num="09" data-type="standard" title="Seat A09"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="A10" data-row="A" data-num="10" data-type="standard" title="Seat A10"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="A11" data-row="A" data-num="11" data-type="standard" title="Seat A11"></button>
+                </div>
+                <!-- Aisle Spacer -->
+                <div class="w-4"></div>
+                <!-- Right 3 -->
+                <div class="flex items-center gap-1.5">
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="A12" data-row="A" data-num="12" data-type="standard" title="Seat A12"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="A13" data-row="A" data-num="13" data-type="standard" title="Seat A13"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="A14" data-row="A" data-num="14" data-type="standard" title="Seat A14"></button>
+                </div>
+                <span class="w-4 text-xs font-semibold text-tertiary text-center">A</span>
+              </div>
+
+              <!-- ROW B (Standard) -->
+              <div class="flex items-center gap-3">
+                <span class="w-4 text-xs font-semibold text-tertiary text-center">B</span>
+                <div class="flex items-center gap-1.5">
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="B01" data-row="B" data-num="01" data-type="standard" title="Seat B01"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="B02" data-row="B" data-num="02" data-type="standard" title="Seat B02"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="B03" data-row="B" data-num="03" data-type="standard" title="Seat B03"></button>
+                </div>
+                <div class="w-4"></div>
+                <div class="flex items-center gap-1.5">
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="B04" data-row="B" data-num="04" data-type="standard" title="Seat B04"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="B05" data-row="B" data-num="05" data-type="standard" title="Seat B05"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="B06" data-row="B" data-num="06" data-type="standard" title="Seat B06"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="B07" data-row="B" data-num="07" data-type="standard" title="Seat B07"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="B08" data-row="B" data-num="08" data-type="standard" title="Seat B08"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="B09" data-row="B" data-num="09" data-type="standard" title="Seat B09"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="B10" data-row="B" data-num="10" data-type="standard" title="Seat B10"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="B11" data-row="B" data-num="11" data-type="standard" title="Seat B11"></button>
+                </div>
+                <div class="w-4"></div>
+                <div class="flex items-center gap-1.5">
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="B12" data-row="B" data-num="12" data-type="standard" title="Seat B12"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="B13" data-row="B" data-num="13" data-type="standard" title="Seat B13"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="B14" data-row="B" data-num="14" data-type="standard" title="Seat B14"></button>
+                </div>
+                <span class="w-4 text-xs font-semibold text-tertiary text-center">B</span>
+              </div>
+
+              <!-- ROW C (Standard + Occupied Seats) -->
+              <div class="flex items-center gap-3">
+                <span class="w-4 text-xs font-semibold text-tertiary text-center">C</span>
+                <div class="flex items-center gap-1.5">
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="C01" data-row="C" data-num="01" data-type="standard" title="Seat C01"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="C02" data-row="C" data-num="02" data-type="standard" title="Seat C02"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="C03" data-row="C" data-num="03" data-type="standard" title="Seat C03"></button>
+                </div>
+                <div class="w-4"></div>
+                <div class="flex items-center gap-1.5">
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="C04" data-row="C" data-num="04" data-type="standard" title="Seat C04"></button>
+                  <span class="w-6 h-6 rounded-t bg-surface-container-highest opacity-40 cursor-not-allowed flex items-center justify-center text-on-surface-variant font-label-sm occupied" title="Seat C05 (Occupied)">✕</span>
+                  <span class="w-6 h-6 rounded-t bg-surface-container-highest opacity-40 cursor-not-allowed flex items-center justify-center text-on-surface-variant font-label-sm occupied" title="Seat C06 (Occupied)">✕</span>
+                  <span class="w-6 h-6 rounded-t bg-surface-container-highest opacity-40 cursor-not-allowed flex items-center justify-center text-on-surface-variant font-label-sm occupied" title="Seat C07 (Occupied)">✕</span>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="C08" data-row="C" data-num="08" data-type="standard" title="Seat C08"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="C09" data-row="C" data-num="09" data-type="standard" title="Seat C09"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="C10" data-row="C" data-num="10" data-type="standard" title="Seat C10"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="C11" data-row="C" data-num="11" data-type="standard" title="Seat C11"></button>
+                </div>
+                <div class="w-4"></div>
+                <div class="flex items-center gap-1.5">
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="C12" data-row="C" data-num="12" data-type="standard" title="Seat C12"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="C13" data-row="C" data-num="13" data-type="standard" title="Seat C13"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="C14" data-row="C" data-num="14" data-type="standard" title="Seat C14"></button>
+                </div>
+                <span class="w-4 text-xs font-semibold text-tertiary text-center">C</span>
+              </div>
+
+              <!-- ROW D (Standard + Occupied) -->
+              <div class="flex items-center gap-3">
+                <span class="w-4 text-xs font-semibold text-tertiary text-center">D</span>
+                <div class="flex items-center gap-1.5">
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="D01" data-row="D" data-num="01" data-type="standard" title="Seat D01"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="D02" data-row="D" data-num="02" data-type="standard" title="Seat D02"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="D03" data-row="D" data-num="03" data-type="standard" title="Seat D03"></button>
+                </div>
+                <div class="w-4"></div>
+                <div class="flex items-center gap-1.5">
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="D04" data-row="D" data-num="04" data-type="standard" title="Seat D04"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="D05" data-row="D" data-num="05" data-type="standard" title="Seat D05"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="D06" data-row="D" data-num="06" data-type="standard" title="Seat D06"></button>
+                  <span class="w-6 h-6 rounded-t bg-surface-container-highest opacity-40 cursor-not-allowed flex items-center justify-center text-on-surface-variant font-label-sm occupied" title="Seat D07 (Occupied)">✕</span>
+                  <span class="w-6 h-6 rounded-t bg-surface-container-highest opacity-40 cursor-not-allowed flex items-center justify-center text-on-surface-variant font-label-sm occupied" title="Seat D08 (Occupied)">✕</span>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="D09" data-row="D" data-num="09" data-type="standard" title="Seat D09"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="D10" data-row="D" data-num="10" data-type="standard" title="Seat D10"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="D11" data-row="D" data-num="11" data-type="standard" title="Seat D11"></button>
+                </div>
+                <div class="w-4"></div>
+                <div class="flex items-center gap-1.5">
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="D12" data-row="D" data-num="12" data-type="standard" title="Seat D12"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="D13" data-row="D" data-num="13" data-type="standard" title="Seat D13"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="D14" data-row="D" data-num="14" data-type="standard" title="Seat D14"></button>
+                </div>
+                <span class="w-4 text-xs font-semibold text-tertiary text-center">D</span>
+              </div>
+
+              <!-- ROW E (Standard - Default Selected E07, E08) -->
+              <div class="flex items-center gap-3">
+                <span class="w-4 text-xs font-semibold text-tertiary text-center">E</span>
+                <div class="flex items-center gap-1.5">
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="E01" data-row="E" data-num="01" data-type="standard" title="Seat E01"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="E02" data-row="E" data-num="02" data-type="standard" title="Seat E02"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="E03" data-row="E" data-num="03" data-type="standard" title="Seat E03"></button>
+                </div>
+                <div class="w-4"></div>
+                <div class="flex items-center gap-1.5">
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="E04" data-row="E" data-num="04" data-type="standard" title="Seat E04"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="E05" data-row="E" data-num="05" data-type="standard" title="Seat E05"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="E06" data-row="E" data-num="06" data-type="standard" title="Seat E06"></button>
+                  <!-- Pre-selected E07 -->
+                  <button class="seat-cell w-6 h-6 rounded-t bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-[10px] shadow-sm selected" type="button" data-seat-id="E07" data-row="E" data-num="07" data-type="standard" title="Seat E07 (Selected)">✓</button>
+                  <!-- Pre-selected E08 -->
+                  <button class="seat-cell w-6 h-6 rounded-t bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-[10px] shadow-sm selected" type="button" data-seat-id="E08" data-row="E" data-num="08" data-type="standard" title="Seat E08 (Selected)">✓</button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="E09" data-row="E" data-num="09" data-type="standard" title="Seat E09"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="E10" data-row="E" data-num="10" data-type="standard" title="Seat E10"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="E11" data-row="E" data-num="11" data-type="standard" title="Seat E11"></button>
+                </div>
+                <div class="w-4"></div>
+                <div class="flex items-center gap-1.5">
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="E12" data-row="E" data-num="12" data-type="standard" title="Seat E12"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="E13" data-row="E" data-num="13" data-type="standard" title="Seat E13"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors" type="button" data-seat-id="E14" data-row="E" data-num="14" data-type="standard" title="Seat E14"></button>
+                </div>
+                <span class="w-4 text-xs font-semibold text-tertiary text-center">E</span>
+              </div>
+
+              <!-- VIP ZONE SEPARATOR -->
+              <div class="w-full flex items-center justify-center gap-space-sm my-2">
+                <span class="text-[10px] font-bold text-secondary uppercase tracking-widest bg-surface-container-low px-3 py-1 rounded border border-secondary/20">VIP Prime Recliner Zone</span>
+              </div>
+
+              <!-- ROW F (VIP) -->
+              <div class="flex items-center gap-3">
+                <span class="w-4 text-xs font-bold text-secondary text-center">F</span>
+                <div class="flex items-center gap-1.5">
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="F01" data-row="F" data-num="01" data-type="vip" title="VIP F01"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="F02" data-row="F" data-num="02" data-type="vip" title="VIP F02"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="F03" data-row="F" data-num="03" data-type="vip" title="VIP F03"></button>
+                </div>
+                <div class="w-4"></div>
+                <div class="flex items-center gap-1.5">
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="F04" data-row="F" data-num="04" data-type="vip" title="VIP F04"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="F05" data-row="F" data-num="05" data-type="vip" title="VIP F05"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="F06" data-row="F" data-num="06" data-type="vip" title="VIP F06"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="F07" data-row="F" data-num="07" data-type="vip" title="VIP F07"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="F08" data-row="F" data-num="08" data-type="vip" title="VIP F08"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="F09" data-row="F" data-num="09" data-type="vip" title="VIP F09"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="F10" data-row="F" data-num="10" data-type="vip" title="VIP F10"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="F11" data-row="F" data-num="11" data-type="vip" title="VIP F11"></button>
+                </div>
+                <div class="w-4"></div>
+                <div class="flex items-center gap-1.5">
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="F12" data-row="F" data-num="12" data-type="vip" title="VIP F12"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="F13" data-row="F" data-num="13" data-type="vip" title="VIP F13"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="F14" data-row="F" data-num="14" data-type="vip" title="VIP F14"></button>
+                </div>
+                <span class="w-4 text-xs font-bold text-secondary text-center">F</span>
+              </div>
+
+              <!-- ROW G (VIP + Occupied) -->
+              <div class="flex items-center gap-3">
+                <span class="w-4 text-xs font-bold text-secondary text-center">G</span>
+                <div class="flex items-center gap-1.5">
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="G01" data-row="G" data-num="01" data-type="vip" title="VIP G01"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="G02" data-row="G" data-num="02" data-type="vip" title="VIP G02"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="G03" data-row="G" data-num="03" data-type="vip" title="VIP G03"></button>
+                </div>
+                <div class="w-4"></div>
+                <div class="flex items-center gap-1.5">
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="G04" data-row="G" data-num="04" data-type="vip" title="VIP G04"></button>
+                  <span class="w-6 h-6 rounded-t bg-surface-container-highest opacity-40 cursor-not-allowed flex items-center justify-center text-on-surface-variant font-label-sm occupied" title="VIP G05 (Occupied)">✕</span>
+                  <span class="w-6 h-6 rounded-t bg-surface-container-highest opacity-40 cursor-not-allowed flex items-center justify-center text-on-surface-variant font-label-sm occupied" title="VIP G06 (Occupied)">✕</span>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="G07" data-row="G" data-num="07" data-type="vip" title="VIP G07"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="G08" data-row="G" data-num="08" data-type="vip" title="VIP G08"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="G09" data-row="G" data-num="09" data-type="vip" title="VIP G09"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="G10" data-row="G" data-num="10" data-type="vip" title="VIP G10"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="G11" data-row="G" data-num="11" data-type="vip" title="VIP G11"></button>
+                </div>
+                <div class="w-4"></div>
+                <div class="flex items-center gap-1.5">
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="G12" data-row="G" data-num="12" data-type="vip" title="VIP G12"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="G13" data-row="G" data-num="13" data-type="vip" title="VIP G13"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="G14" data-row="G" data-num="14" data-type="vip" title="VIP G14"></button>
+                </div>
+                <span class="w-4 text-xs font-bold text-secondary text-center">G</span>
+              </div>
+
+              <!-- ROW H (VIP) -->
+              <div class="flex items-center gap-3">
+                <span class="w-4 text-xs font-bold text-secondary text-center">H</span>
+                <div class="flex items-center gap-1.5">
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="H01" data-row="H" data-num="01" data-type="vip" title="VIP H01"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="H02" data-row="H" data-num="02" data-type="vip" title="VIP H02"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="H03" data-row="H" data-num="03" data-type="vip" title="VIP H03"></button>
+                </div>
+                <div class="w-4"></div>
+                <div class="flex items-center gap-1.5">
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="H04" data-row="H" data-num="04" data-type="vip" title="VIP H04"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="H05" data-row="H" data-num="05" data-type="vip" title="VIP H05"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="H06" data-row="H" data-num="06" data-type="vip" title="VIP H06"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="H07" data-row="H" data-num="07" data-type="vip" title="VIP H07"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="H08" data-row="H" data-num="08" data-type="vip" title="VIP H08"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="H09" data-row="H" data-num="09" data-type="vip" title="VIP H09"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="H10" data-row="H" data-num="10" data-type="vip" title="VIP H10"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="H11" data-row="H" data-num="11" data-type="vip" title="VIP H11"></button>
+                </div>
+                <div class="w-4"></div>
+                <div class="flex items-center gap-1.5">
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="H12" data-row="H" data-num="12" data-type="vip" title="VIP H12"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="H13" data-row="H" data-num="13" data-type="vip" title="VIP H13"></button>
+                  <button class="seat-cell w-6 h-6 rounded-t bg-secondary-container/20 text-secondary border border-secondary-container/40 hover:bg-secondary-container/40 transition-colors" type="button" data-seat-id="H14" data-row="H" data-num="14" data-type="vip" title="VIP H14"></button>
+                </div>
+                <span class="w-4 text-xs font-bold text-secondary text-center">H</span>
+              </div>
+
+              <!-- ROW J (Couple Daybed Sofa Row) -->
+              <div class="flex items-center gap-3 pt-2">
+                <span class="w-4 text-xs font-semibold text-tertiary text-center">J</span>
+                <div class="flex items-center gap-3">
+                  <button class="seat-cell w-14 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors flex items-center justify-center text-[10px] text-tertiary font-medium cursor-pointer" type="button" data-seat-id="CP1" data-row="J" data-num="1" data-type="couple" title="Couple Daybed 1">CP1</button>
+                  <button class="seat-cell w-14 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors flex items-center justify-center text-[10px] text-tertiary font-medium cursor-pointer" type="button" data-seat-id="CP2" data-row="J" data-num="2" data-type="couple" title="Couple Daybed 2">CP2</button>
+                  <button class="seat-cell w-14 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors flex items-center justify-center text-[10px] text-tertiary font-medium cursor-pointer" type="button" data-seat-id="CP3" data-row="J" data-num="3" data-type="couple" title="Couple Daybed 3">CP3</button>
+                  <button class="seat-cell w-14 h-6 rounded-t bg-surface-container-high hover:bg-surface-container-highest transition-colors flex items-center justify-center text-[10px] text-tertiary font-medium cursor-pointer" type="button" data-seat-id="CP4" data-row="J" data-num="4" data-type="couple" title="Couple Daybed 4">CP4</button>
+                </div>
+                <span class="w-4 text-xs font-semibold text-tertiary text-center">J</span>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Seat Legend Bar -->
+          <div class="flex flex-wrap items-center justify-center gap-space-lg pt-space-lg mt-space-sm bg-surface-container-low p-space-sm rounded border border-surface-container-high">
+            <div class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded-t bg-surface-container-high border border-surface-container-highest"></span>
+              <span class="text-xs text-tertiary">Standard ($7.50)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded-t bg-secondary-container/30 border border-secondary-container text-secondary"></span>
+              <span class="text-xs text-secondary font-medium">VIP Prime ($10.50)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-4 rounded-t bg-surface-container-high border border-surface-container-highest flex items-center justify-center text-[8px] text-tertiary">CP</span>
+              <span class="text-xs text-tertiary">Couple Daybed ($18.00)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded-t bg-primary-container text-on-primary-container flex items-center justify-center text-[9px] font-bold">✓</span>
+              <span class="text-xs text-on-surface font-semibold">Selected</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded-t bg-surface-container-highest opacity-40 flex items-center justify-center text-on-surface-variant text-[9px]">✕</span>
+              <span class="text-xs text-tertiary">Occupied</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right 4 Columns: Booking Summary Panel (Sticky Drawer) -->
+        <div class="lg:col-span-4 sticky top-24 flex flex-col bg-surface-container-lowest p-space-lg rounded border border-surface-container-high shadow-md gap-space-md">
+          
+          <!-- Header & Hold Countdown Timer -->
+          <div class="flex items-center justify-between pb-space-sm bg-surface-container-low px-space-md py-2.5 rounded border border-surface-container-high">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-on-surface">Booking Summary</h3>
+            <div class="flex items-center gap-1.5 text-secondary">
+              <span class="material-symbols-outlined text-[16px]">hourglass_top</span>
+              <span id="reservation-countdown" class="font-mono text-xs font-semibold tracking-wider">08:45</span>
+            </div>
+          </div>
+
+          <!-- Movie Preview Thumbnail & Details -->
+          <div class="flex items-center gap-space-md">
+            <div class="w-16 h-20 rounded overflow-hidden shrink-0 bg-surface-container border border-surface-container-high">
+              <img alt="Dune Part Two Mini Poster" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWv-jOnuAXkTIAfimkbPAwh6hqwYQIsyYCIDqMlFH4cyBN4buvoms4Qnikb2DeDTRltX4Bb2Fm8IBbDjdXrK9UK3_TwgXINFSLQ7bkx0CycNCyFekFPLjvtJ1o9NwPT8E7DZYqHwie-2p521uC3uWbYjT3hmKeTJMJBnlZPqKm9-5fh6VWNQCRCoQAVsw0WIN_6UGf1nb6yrLYMZQ66D3Je-vtXbp1IFY3Ua1sNuyrgHlYSozRIRIt"/>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="text-base font-bold text-on-surface truncate">Dune: Part Two</span>
+              <span id="summary-format" class="text-xs text-secondary font-medium uppercase tracking-wider">IMAX Laser • Grand Hall 01</span>
+              <span id="summary-date" class="text-xs text-tertiary mt-0.5">Thu, Oct 22 • 17:15</span>
+            </div>
+          </div>
+
+          <!-- Selected Seats Chips List -->
+          <div class="flex flex-col gap-2 pt-space-xs">
+            <span id="assigned-seats-count" class="text-xs font-bold uppercase tracking-wider text-tertiary">Assigned Seats (2)</span>
+            <div id="selected-seats-chips" class="flex flex-wrap items-center gap-space-xs">
+              <!-- Dynamically populated by app.js -->
+            </div>
+          </div>
+
+          <!-- Concessions add-on -->
+          <div class="flex items-center justify-between p-space-sm rounded bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer border border-surface-container-high" onclick="alert('Concessions add-on modal: Gourmet Popcorn and Drinks')">
+            <div class="flex items-center gap-space-xs text-on-surface">
+              <span class="material-symbols-outlined text-[18px] text-secondary">fastfood</span>
+              <span class="text-xs font-medium">Add Gourmet Popcorn & Drinks</span>
+            </div>
+            <span class="material-symbols-outlined text-[16px] text-tertiary">chevron_right</span>
+          </div>
+
+          <!-- Price Breakdown Container -->
+          <div class="flex flex-col gap-2 py-space-sm bg-surface-container-low px-space-md rounded border border-surface-container-high">
+            <!-- Tickets Subtotal -->
+            <div class="flex items-center justify-between text-xs text-tertiary">
+              <span id="price-tickets-label">Tickets (2x Seats)</span>
+              <span id="price-tickets-subtotal" class="text-on-surface font-semibold font-mono">$15.00</span>
+            </div>
+            <!-- Convenience Fee -->
+            <div class="flex items-center justify-between text-xs text-tertiary">
+              <span>Cinema Convenience Fee</span>
+              <span id="price-convenience-fee" class="text-on-surface font-semibold font-mono">$1.50</span>
+            </div>
+            <!-- Surcharge -->
+            <div id="price-surcharge-row" class="flex items-center justify-between text-xs text-tertiary">
+              <span>IMAX Laser Experience Surcharge</span>
+              <span id="price-surcharge-amount" class="text-on-surface font-semibold font-mono">$2.00</span>
+            </div>
+            <!-- Divider -->
+            <div class="border-t border-surface-container-high my-1"></div>
+            <!-- Total Payable -->
+            <div class="flex items-center justify-between font-title-md text-on-surface">
+              <span class="font-bold text-sm">Total Payable</span>
+              <span id="price-total-payable" class="text-primary font-bold text-xl font-mono">$18.50</span>
+            </div>
+          </div>
+
+          <!-- Action CTA: Checkout Button -->
+          <div class="flex flex-col gap-2">
+            <button id="btn-checkout" class="w-full py-3 rounded bg-primary-container text-on-primary-container font-semibold text-sm transition-all flex items-center justify-center gap-space-xs shadow-md hover:bg-primary-container/90 cursor-pointer" type="button">
+              <span>Proceed to Concessions</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </button>
+            <button id="btn-quick-modal" class="w-full text-center py-1 text-tertiary hover:text-on-surface text-xs transition-colors cursor-pointer" type="button">
+              Quick Reservation Preview
+            </button>
+            <div class="flex items-center justify-center gap-1.5 text-tertiary text-center text-[11px] pt-1">
+              <span class="material-symbols-outlined text-[14px] text-tertiary">verified_user</span>
+              <span>Free cancellation up to 60 mins before showtime</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       3. Checkout / Reservation Confirmation Modal
+       ======================================================================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm modal-backdrop modal-hidden">
+    <div class="bg-surface-container-lowest border border-surface-container-high rounded-lg max-w-md w-full p-space-lg shadow-2xl modal-content flex flex-col gap-space-md">
+      
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between border-b border-surface-container-high pb-space-sm">
+        <div class="flex items-center gap-2">
+          <div class="w-6 h-6 rounded bg-primary-container flex items-center justify-center text-xs font-bold text-on-primary-container">
+            CS
+          </div>
+          <h3 class="text-base font-bold text-on-surface">Confirm Ticket Reservation</h3>
+        </div>
+        <button id="modal-close-btn" class="text-tertiary hover:text-on-surface transition-colors p-1" type="button">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <!-- Reservation Code Badge -->
+      <div class="bg-surface-container-low p-space-sm rounded border border-surface-container-high flex items-center justify-between">
+        <div>
+          <span class="text-[10px] text-tertiary uppercase tracking-wider block">Reservation Reference</span>
+          <span id="modal-booking-code" class="text-sm font-bold font-mono text-secondary">CS-839201</span>
+        </div>
+        <span class="px-2 py-0.5 rounded bg-secondary-container/20 text-secondary text-[10px] font-bold uppercase tracking-wider border border-secondary/30">PENDING PAYMENT</span>
+      </div>
+
+      <!-- Booking Details Container -->
+      <div id="modal-booking-details" class="flex flex-col gap-1">
+        <!-- Dynamically populated -->
+      </div>
+
+      <!-- Modal Total -->
+      <div class="flex items-center justify-between pt-2 border-t border-surface-container-high">
+        <span class="text-sm font-semibold text-tertiary">Total Amount Due:</span>
+        <span id="modal-total-amount" class="text-xl font-bold font-mono text-primary">$18.50</span>
+      </div>
+
+      <!-- Modal Action Buttons -->
+      <div class="flex items-center gap-space-sm pt-space-xs">
+        <button id="modal-confirm-btn" class="flex-1 py-2.5 rounded bg-primary-container hover:bg-primary-container/90 text-on-primary-container font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 shadow-md" type="button">
+          <span class="material-symbols-outlined text-[18px]">credit_card</span>
+          <span>Confirm & Pay Now</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       4. Footer
+       ======================================================================== -->
+  <footer class="w-full bg-surface-container-lowest border-t border-surface-container-high py-space-xl mt-auto">
+    <div class="w-full px-margin-mobile md:px-margin">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center pb-space-lg border-b border-surface-container-high">
+        <div class="md:col-span-4 flex items-center gap-space-sm">
+          <div class="w-6 h-6 rounded bg-primary-container flex items-center justify-center font-bold text-on-primary-container text-xs">
+            CS
+          </div>
+          <span class="font-bold text-base uppercase tracking-wider text-on-surface">CineScale</span>
+        </div>
+        <div class="md:col-span-8 flex flex-wrap items-center justify-start md:justify-end gap-space-md">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Certified Exhibition Formats:</span>
+          <span class="px-space-sm py-space-xs rounded bg-surface-container border border-surface-container-high text-[11px] font-bold tracking-widest uppercase text-tertiary">IMAX with Laser</span>
+          <span class="px-space-sm py-space-xs rounded bg-surface-container border border-surface-container-high text-[11px] font-bold tracking-widest uppercase text-tertiary">Dolby Cinema</span>
+          <span class="px-space-sm py-space-xs rounded bg-surface-container border border-surface-container-high text-[11px] font-bold tracking-widest uppercase text-tertiary">4DX ScreenX</span>
+        </div>
+      </div>
+      <div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md text-xs text-on-surface-variant">
+        <p>© 2026 CineScale Theatres Corporation. All Rights Reserved. CloudScale AI Workload Demonstration.</p>
+        <div class="flex items-center gap-space-lg text-tertiary">
+          <a class="hover:text-on-surface transition-colors" href="#">Privacy Policy</a>
+          <a class="hover:text-on-surface transition-colors" href="#">Terms of Ticketing</a>
+          <a class="hover:text-on-surface transition-colors" href="#">VIP Standards</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script Engine -->
+  <script src="app.js"></script>
+</body>
+</html>

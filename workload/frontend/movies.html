@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<title>CineScale — Khám Phá Phim Chiếu Rạp & Đề Tài Phong Phú</title><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>CineScale — Luxury Cinema Platform</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "inverse-surface": "#dfe2ee", "outline-variant": "#5c3f40", "primary-container": "#e11d48", "outline": "#ac8889", "surface": "#0f131c", "secondary-container": "#d97707", "inverse-on-surface": "#2c3039", "surface-container-low": "#181c24", "surface-container-highest": "#31353e", "on-secondary-container": "#432100", "primary": "#ffb3b6", "on-tertiary-fixed-variant": "#3d4756", "on-error": "#690005", "surface-dim": "#0f131c", "on-tertiary": "#27313f", "surface-variant": "#31353e", "on-primary": "#68001a", "tertiary": "#bdc7d9", "primary-fixed": "#ffdada", "tertiary-fixed": "#d9e3f6", "inverse-primary": "#be0037", "on-secondary-fixed": "#2f1500", "tertiary-fixed-dim": "#bdc7d9", "on-secondary": "#4d2600", "on-surface-variant": "#e5bdbe", "error": "#ffb4ab", "on-background": "#dfe2ee", "surface-container-high": "#262a33", "on-surface": "#dfe2ee", "background": "#0f131c", "surface-tint": "#ffb3b6", "surface-container": "#1c2028", "on-error-container": "#ffdad6", "primary-fixed-dim": "#ffb3b6", "on-secondary-fixed-variant": "#6e3900", "on-primary-container": "#fffaf9", "surface-bright": "#353942", "tertiary-container": "#6a7485", "secondary": "#ffb77d", "on-tertiary-fixed": "#121c2a", "secondary-fixed": "#ffdcc3", "surface-container-lowest": "#0a0e16", "on-tertiary-container": "#fbfaff", "secondary-fixed-dim": "#ffb77d", "error-container": "#93000a", "on-primary-fixed": "#40000c", "on-primary-fixed-variant": "#920028" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "gutter-mobile": "1rem", "gutter": "1.5rem", "space-xs": "0.25rem", "space-md": "1rem", "margin": "3rem", "space-lg": "1.5rem", "space-xl": "2.5rem", "margin-mobile": "1rem", "space-sm": "0.5rem" }, "fontFamily": { "body-sm": ["Inter"], "headline-md": ["Inter"], "label-md": ["Inter"], "display-mobile": ["Inter"], "body-lg": ["Inter"], "headline-lg-mobile": ["Inter"], "label-sm": ["Inter"], "display": ["Inter"], "headline-sm": ["Inter"], "title-md": ["Inter"], "headline-lg": ["Inter"], "body-md": ["Inter"], "label-lg": ["Inter"] }, "fontSize": { "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }], "display-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }], "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600" }], "display": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }], "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased min-h-screen flex flex-col"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 w-full px-margin flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-xl"><a class="flex items-center gap-space-sm group focus:outline-none" data-path="now-showing" href="movies.html"><div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center transition-colors group-hover:bg-surface-container-highest"><span class="material-symbols-outlined text-primary text-[20px]">crop_square</span></div><span class="font-title-md text-title-md uppercase tracking-wider text-on-surface">CINESCALE</span></a><nav class="hidden xl:flex items-center gap-space-lg" data-active-classes="text-on-surface font-title-md"><a aria-current="page" class="transition-colors text-on-surface font-title-md" data-path="now-showing" href="movies.html">Now Showing</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="coming-soon" href="#">Coming Soon</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="cinemas" href="#">Cinemas</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="promotions" href="#">Promotions</a></nav></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center gap-space-xs px-space-md py-space-sm rounded bg-surface-container-low text-on-surface cursor-pointer hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-tertiary text-[18px]">location_on</span><span class="font-label-md text-label-md">Ho Chi Minh City</span><span class="material-symbols-outlined text-tertiary text-[16px]">expand_more</span></div><div class="relative hidden sm:block"><span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-tertiary text-[18px] pointer-events-none">search</span><input class="bg-surface-container-low text-on-surface placeholder:text-tertiary-container font-body-sm text-body-sm pl-9 pr-space-md py-space-sm rounded w-56 focus:outline-none focus:bg-surface-container transition-colors" placeholder="Search films, formats..." type="text"/></div><a class="hidden sm:inline-flex items-center justify-center px-space-lg py-space-sm rounded bg-surface-container-high text-on-surface font-label-lg text-label-lg hover:bg-surface-container-highest hover:text-on-surface transition-colors" data-path="login" href="movies.html">Sign In</a><a class="flex items-center justify-center" data-path="account-settings" href="movies.html"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></a></div></div></header><main class="w-full pt-20 bg-surface flex-1"><div class="flex flex-col w-full">
+<!-- Sub-Navigation / Film Category Header -->
+<section class="w-full bg-surface-container-lowest py-space-md">
+<div class="px-margin flex flex-col gap-space-md">
+<!-- Primary Catalog Tabs -->
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex flex-wrap items-center gap-space-xs bg-surface-container-low p-space-xs rounded-xl">
+<button class="px-space-lg py-space-sm rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg shadow-sm flex items-center gap-space-xs transition-all" type="button">
+<span class="w-2 h-2 rounded-full bg-on-primary-container animate-pulse"></span>
+<span>Đang Chiếu</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest/40 font-label-sm text-label-sm">18 Phim</span>
+</button>
+<button class="px-space-lg py-space-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-lg text-label-lg transition-colors flex items-center gap-space-xs" type="button">
+<span>Sắp Chiếu</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-tertiary font-label-sm text-label-sm">12 Phim</span>
+</button>
+<button class="px-space-lg py-space-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-lg text-label-lg transition-colors flex items-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+<span>IMAX Experience</span>
+</button>
+<button class="px-space-lg py-space-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-lg text-label-lg transition-colors" type="button">
+<span>Special Screenings &amp; Film Festivals</span>
+</button>
+</div>
+<!-- Cinema Hall Selector Live Pill -->
+<div class="hidden lg:flex items-center gap-space-sm px-space-md py-space-xs rounded-xl bg-surface-container-low">
+<span class="material-symbols-outlined text-secondary text-[20px]">theater_comedy</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-tertiary uppercase tracking-wider">Cụm rạp trung tâm</span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">CineScale Landmark Saigon • Hall 1-8</span>
+</div>
+<span class="material-symbols-outlined text-tertiary text-[18px]">tune</span>
+</div>
+</div>
+<!-- Quick Genre Filter Pills -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-1 scrollbar-none">
+<button class="px-space-md py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md shrink-0 shadow-sm" type="button">
+          Tất cả (All)
+        </button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container-high text-tertiary hover:text-on-surface hover:bg-surface-container-highest font-label-md text-label-md shrink-0 transition-colors" type="button">
+          Khoa học viễn tưởng (Sci-Fi)
+        </button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container-high text-tertiary hover:text-on-surface hover:bg-surface-container-highest font-label-md text-label-md shrink-0 transition-colors" type="button">
+          Hành động &amp; Giật gân (Action &amp; Thriller)
+        </button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container-high text-tertiary hover:text-on-surface hover:bg-surface-container-highest font-label-md text-label-md shrink-0 transition-colors" type="button">
+          Tâm lý &amp; Tội phạm (Drama &amp; Crime)
+        </button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container-high text-tertiary hover:text-on-surface hover:bg-surface-container-highest font-label-md text-label-md shrink-0 transition-colors" type="button">
+          Hoạt hình &amp; Gia đình (Animation &amp; Family)
+        </button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container-high text-tertiary hover:text-on-surface hover:bg-surface-container-highest font-label-md text-label-md shrink-0 transition-colors" type="button">
+          Kinh dị &amp; Siêu nhiên (Horror &amp; Mystery)
+        </button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container-high text-tertiary hover:text-on-surface hover:bg-surface-container-highest font-label-md text-label-md shrink-0 transition-colors" type="button">
+          Tài liệu &amp; Nghệ thuật (Documentary &amp; Indie)
+        </button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container-high text-tertiary hover:text-on-surface hover:bg-surface-container-highest font-label-md text-label-md shrink-0 transition-colors" type="button">
+          Lãng mạn &amp; Nhạc kịch (Romance &amp; Musical)
+        </button>
+</div>
+<!-- Secondary Controls & Search Toolbar -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md items-center pt-space-xs">
+<div class="md:col-span-8 flex flex-wrap items-center gap-space-sm">
+<!-- Format Dropdown -->
+<div class="flex items-center gap-space-xs bg-surface-container-low px-space-md py-space-sm rounded-lg cursor-pointer hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-tertiary text-[18px]">movie_filter</span>
+<span class="font-body-sm text-body-sm text-on-surface">Định dạng: <strong class="text-on-surface">Tất cả</strong></span>
+<span class="material-symbols-outlined text-tertiary text-[16px]">arrow_drop_down</span>
+</div>
+<!-- Age Rating Dropdown -->
+<div class="flex items-center gap-space-xs bg-surface-container-low px-space-md py-space-sm rounded-lg cursor-pointer hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-tertiary text-[18px]">verified_user</span>
+<span class="font-body-sm text-body-sm text-on-surface">Độ tuổi: <strong class="text-on-surface">Tất cả xếp hạng</strong></span>
+<span class="material-symbols-outlined text-tertiary text-[16px]">arrow_drop_down</span>
+</div>
+<!-- Sort Order -->
+<div class="flex items-center gap-space-xs bg-surface-container-low px-space-md py-space-sm rounded-lg cursor-pointer hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-secondary text-[18px]">sort</span>
+<span class="font-body-sm text-body-sm text-on-surface">Sắp xếp: <strong class="text-secondary">Phổ biến nhất</strong></span>
+<span class="material-symbols-outlined text-tertiary text-[16px]">arrow_drop_down</span>
+</div>
+<!-- Special Screening Filter Check -->
+<div class="hidden xl:flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-high/60 cursor-pointer">
+<input class="accent-primary-container w-4 h-4 rounded cursor-pointer" id="vip-screen-only" type="checkbox"/>
+<label class="font-label-md text-label-md text-tertiary cursor-pointer hover:text-on-surface" for="vip-screen-only">Chỉ hiển thị phòng VIP Suite &amp; Recliner</label>
+</div>
+</div>
+<!-- Search Bar -->
+<div class="md:col-span-4 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-tertiary text-[18px]">search</span>
+<input class="w-full bg-surface-container-low text-on-surface placeholder:text-tertiary-container font-body-sm text-body-sm pl-9 pr-space-lg py-space-sm rounded-lg focus:outline-none focus:bg-surface-container transition-colors" placeholder="Tìm phim, đạo diễn, diễn viên, từ khóa..." type="text"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 font-label-sm text-label-sm text-tertiary bg-surface-container px-1.5 py-0.5 rounded">⌘K</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Weekly Spotlight Section -->
+<section class="w-full px-margin py-space-lg">
+<div class="relative w-full rounded-2xl overflow-hidden bg-surface-container-lowest shadow-xl">
+<!-- Background Visual with Cinematic Scrim -->
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Cinematic wide still from Dune Part Two, showing desert planet Arrakis with massive spice harvesters under a burnt orange twilight sky, silhouettes of Paul Atreides and Chani standing atop a sand dune, shot in ultra sharp IMAX 70mm film format with rich warm amber highlights, deep obsidian shadows, and atmospheric dust haze." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBmFaTlvKYXQIEMzt3CIzCy2YtOp7rXsxlffV70jxjJJFRI5IXso0BRozEmGjnOZN3JDPECbhJ0RuLHgnYV7MNtiTCpN4rjebgwAGBpUpugkgbdPHEZB81tibYCEKYlP36R9WOkf_3tmV49MnUfDBPAAyoE9hEdG_uiRHWaP0ZHAUJ0OAkqb6o-hFAy8qHj_Ju4ZI3-gVqbSy_0dc_J5owPdHI5X4IR195yEWiFQmC3KR7uzTbiP1-s')">
+</div>
+<div class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest via-surface-container-lowest/85 to-transparent"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+<!-- Spotlight Content -->
+<div class="relative z-10 p-space-xl md:p-space-xl flex flex-col justify-end min-h-[460px] max-w-3xl gap-space-md">
+<!-- Event Tag -->
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="px-space-md py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm tracking-wider uppercase font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">stars</span>
+            Sự Kiện Đặc Biệt • IMAX 70mm Re-Release
+          </span>
+<span class="px-space-md py-1 rounded-full bg-surface-container-high/80 text-on-surface font-label-sm text-label-sm">
+            Chiếu Giới Hạn Đến Hết Chủ Nhật
+          </span>
+</div>
+<!-- Title -->
+<div class="flex flex-col gap-1">
+<h1 class="font-display text-display text-on-surface tracking-tight">Dune: Part Two</h1>
+<p class="font-title-md text-title-md text-tertiary">Hành Tinh Cát - Phần Hai • Đạo diễn: Denis Villeneuve</p>
+</div>
+<!-- Metadata & Rating Metrics -->
+<div class="flex flex-wrap items-center gap-space-lg text-tertiary font-body-sm text-body-sm">
+<div class="flex items-center gap-1.5 bg-surface-container/70 px-2.5 py-1 rounded">
+<span class="font-label-sm text-label-sm font-bold text-secondary bg-surface-container-lowest px-1 py-0.5 rounded">IMDb</span>
+<span class="font-semibold text-on-surface text-label-md">9.2</span>
+<span class="text-tertiary">/10</span>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container/70 px-2.5 py-1 rounded">
+<span class="material-symbols-outlined text-primary-container text-[18px]">local_fire_department</span>
+<span class="font-semibold text-on-surface text-label-md">94%</span>
+<span class="text-tertiary">Rotten Tomatoes</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-tertiary">schedule</span>
+<span>166 phút</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-tertiary">translate</span>
+<span>Tiếng Anh (Phụ đề &amp; Lồng tiếng cao cấp)</span>
+</div>
+<div class="px-2 py-0.5 rounded bg-surface-container-highest text-error font-label-sm text-label-sm font-bold">
+            T16
+          </div>
+</div>
+<!-- Synopsis snippet -->
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl line-clamp-2">
+          Paul Atreides hợp lực cùng Chani và tộc người Fremen khi anh bước vào con đường phục thù đẫm máu chống lại những kẻ đã hủy diệt gia tộc. Phải lựa chọn giữa tình yêu và số phận vũ trụ, Paul tìm mọi cách để ngăn chặn viễn cảnh tận diệt.
+        </p>
+<!-- CTA Buttons -->
+<div class="flex flex-wrap items-center gap-space-md pt-space-xs">
+<a class="px-space-xl py-space-sm rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg font-semibold hover:bg-inverse-primary transition-all flex items-center gap-space-xs shadow-md hover:scale-[1.02]" data-path="seat-selection" href="movies.html">
+<span class="material-symbols-outlined text-[20px]">confirmation_number</span>
+<span>Đặt vé suất 70mm ngay</span>
+</a>
+<button class="px-space-lg py-space-sm rounded-lg bg-surface-container-high/90 text-on-surface font-label-lg text-label-lg hover:bg-surface-container-highest transition-colors flex items-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[20px]">play_circle</span>
+<span>Xem Trailer &amp; Chi tiết</span>
+</button>
+<div class="flex items-center gap-space-xs ml-auto text-tertiary font-label-sm text-label-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container"></span>
+<span>Chỉ còn 38 ghế VIP Suite trống hôm nay</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Curated Thematic Showcase Carousel Cards -->
+<section class="w-full px-margin py-space-md">
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[22px]">auto_awesome</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Bộ Sưu Tập Theo Chủ Đề Điện Ảnh</h2>
+</div>
+<a class="font-label-md text-label-md text-primary hover:text-on-surface transition-colors flex items-center gap-1" href="movies.html">
+<span>Khám phá toàn bộ 6 tuyển tập</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Collection 1 -->
+<div class="group relative rounded-xl overflow-hidden bg-surface-container-low p-space-lg flex flex-col justify-between min-h-[190px] shadow-sm hover:bg-surface-container transition-all">
+<div class="absolute -right-8 -bottom-8 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[140px] text-primary">camera</span>
+</div>
+<div class="flex flex-col gap-space-xs relative z-10">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-highest text-tertiary font-label-sm text-label-sm uppercase tracking-wider w-fit">
+            A24 Masterpieces
+          </span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Điện Ảnh Độc Lập &amp; Thính Phòng</h3>
+<p class="font-body-sm text-body-sm text-tertiary">Tuyển tập các tác phẩm đoạt giải Cannes, Oscar trình chiếu tại phòng chiếu Boutique VIP.</p>
+</div>
+<div class="flex items-center justify-between pt-space-md relative z-10">
+<span class="font-label-sm text-label-sm text-secondary font-semibold">4 Tác phẩm đang có suất chiếu</span>
+<span class="material-symbols-outlined text-on-surface text-[20px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Collection 2 -->
+<div class="group relative rounded-xl overflow-hidden bg-surface-container-low p-space-lg flex flex-col justify-between min-h-[190px] shadow-sm hover:bg-surface-container transition-all">
+<div class="absolute -right-8 -bottom-8 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[140px] text-secondary">aspect_ratio</span>
+</div>
+<div class="flex flex-col gap-space-xs relative z-10">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-label-sm uppercase tracking-wider w-fit">
+            IMAX Laser Fest
+          </span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-secondary transition-colors">Đại Tiệc Màn Ảnh Khổng Lồ 1.43:1</h3>
+<p class="font-body-sm text-body-sm text-tertiary">Mãn nhãn thị giác với tỷ lệ khung hình mở rộng chuẩn phòng chiếu laser thế hệ mới.</p>
+</div>
+<div class="flex items-center justify-between pt-space-md relative z-10">
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Dune 2 • Oppenheimer • Furiosa</span>
+<span class="material-symbols-outlined text-on-surface text-[20px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Collection 3 -->
+<div class="group relative rounded-xl overflow-hidden bg-surface-container-low p-space-lg flex flex-col justify-between min-h-[190px] shadow-sm hover:bg-surface-container transition-all">
+<div class="absolute -right-8 -bottom-8 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[140px] text-primary-container">nightlight_round</span>
+</div>
+<div class="flex flex-col gap-space-xs relative z-10">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm uppercase tracking-wider w-fit">
+            Midnight Screening Club
+          </span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Khung Giờ 23:00 Cho Cú Đêm</h3>
+<p class="font-body-sm text-body-sm text-tertiary">Chuyên đề phim kinh dị, huyền bí và tâm lý tội phạm giật gân nửa đêm kèm ly vang CineScale.</p>
+</div>
+<div class="flex items-center justify-between pt-space-md relative z-10">
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Tặng cocktail tại sảnh VIP sau 22:30</span>
+<span class="material-symbols-outlined text-on-surface text-[20px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Movie Catalog Grid Section -->
+<section class="w-full px-margin py-space-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm pb-space-lg">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 rounded-full bg-primary-container"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">Lịch Chiếu Hôm Nay &amp; Tuần Này</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Phim Đang Chiếu Tại Hệ Thống CineScale</h2>
+</div>
+<div class="flex items-center gap-space-sm text-tertiary font-body-sm text-body-sm">
+<span>Hiển thị <strong>9</strong> trên tổng số 18 tác phẩm chất lượng cao</span>
+</div>
+</div>
+<!-- 9 Films Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Movie Card 1: Dune Part Two -->
+<article class="group rounded-2xl bg-surface-container-low overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<!-- Visual & Badges -->
+<div class="relative w-full aspect-[2/3] overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Official atmospheric movie poster for Dune Part Two, featuring Paul Atreides holding a crysknife looking determined, set against glowing copper orange desert sun, cinematic film still, luxury dark tone aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDujjrckj3QZ7TDuZppqJIX0Wk5MoxRlxuDztnlZ064ZVk9W3sIvBxf5qJR0Iy5BPn1i-rwySYwSxNxhsIsNQaex1C4ClaoAxW30cONUMQx0pX9g82xgWsiIs3p9Pm5_voJxTxSckbQKD2m57fcFgzf0JSKv6SPLSCiebl1dSsCpYKHKADc9FHUX9dZYnGz-p7m4ZRs3x2BcyvAEA9WZBE8o8jfqxdTaciWoZlOG6pEG9StxWSDWwgc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-black/60"></div>
+<!-- Top Badges -->
+<div class="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur-md text-secondary font-label-sm text-label-sm font-semibold tracking-wider uppercase">IMAX Laser</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur-md text-tertiary font-label-sm text-label-sm">Dolby Atmos</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold">T16</span>
+</div>
+<!-- Bottom Poster Meta -->
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-on-surface">
+<span class="font-label-sm text-label-sm bg-surface-container-high/80 backdrop-blur-md px-2 py-0.5 rounded text-tertiary">166 phút • Tiếng Anh</span>
+<div class="flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-secondary text-[14px]">star</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">9.2</span>
+</div>
+</div>
+</div>
+<!-- Movie Details -->
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold tracking-wide">Khoa học viễn tưởng / Sử thi</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Dune: Hành Tinh Cát - Phần 2</h3>
+<p class="font-body-sm text-body-sm text-tertiary">Đạo diễn: Denis Villeneuve • Diễn viên: Timothée Chalamet, Zendaya</p>
+</div>
+<!-- Showtimes chips preview -->
+<div class="flex flex-col gap-1.5 pt-space-xs">
+<span class="font-label-sm text-label-sm text-tertiary">Suất chiếu kế tiếp:</span>
+<div class="flex flex-wrap gap-1.5">
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm transition-colors">14:15</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm transition-colors">17:30</button>
+<button class="px-2.5 py-1 rounded bg-secondary-container/20 text-secondary hover:bg-secondary-container hover:text-on-secondary font-label-sm text-label-sm font-semibold transition-colors">20:45 (VIP)</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm transition-colors">22:50</button>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-space-sm pt-space-xs">
+<a class="flex-1 py-2 px-space-md rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold text-center hover:bg-inverse-primary transition-colors" data-path="seat-selection" href="movies.html">
+              Xem Lịch Chiếu &amp; Đặt Vé
+            </a>
+<button aria-label="Lưu phim vào danh sách xem" class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-tertiary hover:text-primary hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Movie Card 2: Oppenheimer -->
+<article class="group rounded-2xl bg-surface-container-low overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="relative w-full aspect-[2/3] overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Official film poster for Oppenheimer directed by Christopher Nolan, portrait of J. Robert Oppenheimer wearing fedora hat smoking cigarette against dramatic atomic cloud embers and fiery golden sparks, 70mm cinematic masterpiece photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCs973CvDX0FhzV3ckUr9rpzjD8y7mTd2UFonmSAsrb-xilzPXhmJX415DYBjyHMA1ohgJ5eXuGPgmwuwBIdc_uiIRpJJWDjMQKS8s7Iv82PhUYMDrzaDS6GYyA2FzNkRGgIfjaQ12MUXHdQeRA020oIM2ocwqzvySttDZ8hjWiuCOY9SUunLB32_1eD-mBg5Zqwd0tI-3ZGFb9cQKzI6ZFoBVYN29PDumTFhXbcGM4n9aCOGbfd7xb"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-black/60"></div>
+<div class="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur-md text-secondary font-label-sm text-label-sm font-semibold tracking-wider uppercase">IMAX 70mm</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur-md text-tertiary font-label-sm text-label-sm">Laser 4K</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">T18</span>
+</div>
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-on-surface">
+<span class="font-label-sm text-label-sm bg-surface-container-high/80 backdrop-blur-md px-2 py-0.5 rounded text-tertiary">180 phút • Tiếng Anh</span>
+<div class="flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-secondary text-[14px]">star</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">8.9</span>
+</div>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold tracking-wide">Tiểu sử / Lịch sử / Chính kịch</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Oppenheimer: Kẻ Chế Tạo Bom</h3>
+<p class="font-body-sm text-body-sm text-tertiary">Đạo diễn: Christopher Nolan • Diễn viên: Cillian Murphy, Robert Downey Jr.</p>
+</div>
+<div class="flex flex-col gap-1.5 pt-space-xs">
+<span class="font-label-sm text-label-sm text-tertiary">Suất chiếu kế tiếp:</span>
+<div class="flex flex-wrap gap-1.5">
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm transition-colors">15:00</button>
+<button class="px-2.5 py-1 rounded bg-secondary-container/20 text-secondary hover:bg-secondary-container hover:text-on-secondary font-label-sm text-label-sm font-semibold transition-colors">19:00 (IMAX)</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm transition-colors">22:30</button>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-space-xs">
+<a class="flex-1 py-2 px-space-md rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold text-center hover:bg-inverse-primary transition-colors" data-path="seat-selection" href="movies.html">
+              Xem Lịch Chiếu &amp; Đặt Vé
+            </a>
+<button aria-label="Lưu phim vào danh sách xem" class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-tertiary hover:text-primary hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Movie Card 3: Godzilla x Kong -->
+<article class="group rounded-2xl bg-surface-container-low overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="relative w-full aspect-[2/3] overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Official dramatic movie poster for Godzilla x Kong The New Empire, showing Godzilla with luminous pink neon dorsal spikes roaring alongside Kong wearing mechanical beast glove in the Hollow Earth subterranean realm, action epic blockbuster aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoakK9uNJ3BUHoIYUADaKKZmA3HOHnGJZq3RuIH4L4PUCvs-H8gJpBMAzW8WZxfzWJWer4MEIkD0Lhti0-ANlRKMQ7eM8L6eU3jsrhy5gypScsX88T05MBTXrfiYL29Jn1T91Iw2pKwkY5sdPxkX1W8yESBifxS82dN_e38sBZCKf-4BGGNlKG9t6Tqzn9SD_lGolDvHgni781BfbxK9fV2CuLLW8JMUGgJY_22ydmAAxkuQUxdhPa"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-black/60"></div>
+<div class="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur-md text-secondary font-label-sm text-label-sm font-semibold tracking-wider uppercase">4DX 3D</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur-md text-tertiary font-label-sm text-label-sm">ScreenX 270°</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-tertiary-fixed font-label-sm text-label-sm font-bold">T13</span>
+</div>
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-on-surface">
+<span class="font-label-sm text-label-sm bg-surface-container-high/80 backdrop-blur-md px-2 py-0.5 rounded text-tertiary">115 phút • Lồng tiếng &amp; Sub</span>
+<div class="flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-secondary text-[14px]">star</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">7.4</span>
+</div>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold tracking-wide">Quái thú / Hành động / Phiêu lưu</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Godzilla x Kong: Đế Chế Mới</h3>
+<p class="font-body-sm text-body-sm text-tertiary">Đạo diễn: Adam Wingard • Diễn viên: Rebecca Hall, Brian Tyree Henry</p>
+</div>
+<div class="flex flex-col gap-1.5 pt-space-xs">
+<span class="font-label-sm text-label-sm text-tertiary">Suất chiếu kế tiếp:</span>
+<div class="flex flex-wrap gap-1.5">
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm transition-colors">13:30</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm transition-colors">16:15</button>
+<button class="px-2.5 py-1 rounded bg-secondary-container/20 text-secondary hover:bg-secondary-container hover:text-on-secondary font-label-sm text-label-sm font-semibold transition-colors">18:45 (4DX)</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm transition-colors">21:20</button>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-space-xs">
+<a class="flex-1 py-2 px-space-md rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold text-center hover:bg-inverse-primary transition-colors" data-path="seat-selection" href="movies.html">
+              Xem Lịch Chiếu &amp; Đặt Vé
+            </a>
+<button aria-label="Lưu phim vào danh sách xem" class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-tertiary hover:text-primary hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Movie Card 4: Mai -->
+<article class="group rounded-2xl bg-surface-container-low overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="relative w-full aspect-[2/3] overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Official artistic theatrical poster for Vietnamese movie Mai directed by Tran Thanh, emotional portrait of woman looking melancholic near an old apartment balcony in Saigon bathed in gentle teal and warm morning sun, film festival aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOstkD8z6WcvYQHQSC_uan3gFr39cwwNopd0ikUvKLBc_gnYr68d-wOYOKb81QYjNzvdsLOpwZivIDW-zDozMNLImjOPLkVEJCGP2Qc450VE4r1OqQuHFJ-FAXUL4DfzmRjQDgti63aMhCJCIrS3iNugwwfWEwl6Ujdgt1XT6uSL6hEoJYNrOWUElOAHJ2xHBXVJmcDwB1RmDxJ-CLyqPhoEUQIb4QOF8qo8r11ZDWvObKDSoczzoU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-black/60"></div>
+<div class="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur-md text-secondary font-label-sm text-label-sm font-semibold tracking-wider uppercase">Dolby Atmos</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur-md text-tertiary font-label-sm text-label-sm">Laser Premiere</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">T18</span>
+</div>
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-on-surface">
+<span class="font-label-sm text-label-sm bg-surface-container-high/80 backdrop-blur-md px-2 py-0.5 rounded text-tertiary">131 phút • Tiếng Việt</span>
+<div class="flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-secondary text-[14px]">star</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">8.1</span>
+</div>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold tracking-wide">Tâm lý xã hội / Tình cảm</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Mai (Trấn Thành)</h3>
+<p class="font-body-sm text-body-sm text-tertiary">Đạo diễn: Trấn Thành • Diễn viên: Phương Anh Đào, Tuấn Trần</p>
+</div>
+<div class="flex flex-col gap-1.5 pt-space-xs">
+<span class="font-label-sm text-label-sm text-tertiary">Suất chiếu kế tiếp:</span>
+<div class="flex flex-wrap gap-1.5">
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm transition-colors">14:00</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm transition-colors">16:45</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm transition-colors">19:30</button>
+<button class="px-2.5 py-1 rounded bg-secondary-container/20 text-secondary hover:bg-secondary-container hover:text-on-secondary font-label-sm text-label-sm font-semibold transition-colors">22:15 (VIP)</button>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-space-xs">
+<a class="flex-1 py-2 px-space-md rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold text-center hover:bg-inverse-primary transition-colors" data-path="seat-selection" href="movies.html">
+              Xem Lịch Chiếu &amp; Đặt Vé
+            </a>
+<button aria-label="Lưu phim vào danh sách xem" class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-tertiary hover:text-primary hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Movie Card 5: Kung Fu Panda 4 -->
+<article class="group rounded-2xl bg-surface-container-low overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="relative w-full aspect-[2/3] overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Official colorful movie poster for Kung Fu Panda 4, giant lovable panda Po in dynamic kung fu martial arts pose holding staff with swirling golden chi energy, emerald green bamboo mountains background, animation masterwork." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkoy5cg0XVjmCI_4zLeZ_OYNDFtkfrg8JgWMtyFMG_l1sVl0-yNNOeoMc-3nbtzbOGZs4RjGviFx9xduOtW80tOAB6nR_tuwt9QGF-yYUheUhcsw4krBJvBqZmER15KctJmmiP-GzMUZlWJNPZjkIbVrB2ouOVaU0nr8__9commzPtf_Q8CAWzgaLsfnHkE0VKa-kjHghPSAWBxtwlGbQcsXj-AvaXQJqYSWvCDFbesqgB_SjhL-5O"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-black/60"></div>
+<div class="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur-md text-secondary font-label-sm text-label-sm font-semibold tracking-wider uppercase">3D 4DX</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur-md text-tertiary font-label-sm text-label-sm">Standard 2D</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface font-label-sm text-label-sm font-bold">P</span>
+</div>
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-on-surface">
+<span class="font-label-sm text-label-sm bg-surface-container-high/80 backdrop-blur-md px-2 py-0.5 rounded text-tertiary">94 phút • Lồng tiếng Việt</span>
+<div class="flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-secondary text-[14px]">star</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">7.3</span>
+</div>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold tracking-wide">Hoạt hình / Hài hước / Gia đình</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Kung Fu Panda 4</h3>
+<p class="font-body-sm text-body-sm text-tertiary">Đạo diễn: Mike Mitchell • Diễn viên lồng tiếng: Jack Black, Awkwafina</p>
+</div>
+<div class="flex flex-col gap-1.5 pt-space-xs">
+<span class="font-label-sm text-label-sm text-tertiary">Suất chiếu kế tiếp:</span>
+<div class="flex flex-wrap gap-1.5">
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm transition-colors">11:00</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm transition-colors">13:15</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm transition-colors">15:30</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm transition-colors">17:45</button>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-space-xs">
+<a class="flex-1 py-2 px-space-md rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold text-center hover:bg-inverse-primary transition-colors" data-path="seat-selection" href="movies.html">
+              Xem Lịch Chiếu &amp; Đặt Vé
+            </a>
+<button aria-label="Lưu phim vào danh sách xem" class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-tertiary hover:text-primary hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Movie Card 6: Snowpiercer Re-Mastered -->
+<article class="group rounded-2xl bg-surface-container-low overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="relative w-full aspect-[2/3] overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Official promotional movie poster for Snowpiercer Re-mastered 4K, dark industrial aesthetic of an endless iron train barreling through frozen apocalyptic blizzard mountains, high contrast lighting, raw metallic textures and intense grim atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaQdGi7uOjgrtEBQbX5Q2-eABNOTRsm1Jh3cJJt5pV_kr8tsZ2kAEpRXajNg2qgMU3B-mFfSQ2_lSyY7lw4PJmavhUTO6-gXnPpRHlPjjkWvz3LnOdc-1n2EBm1HFOkqhzCFruTXwyGfFXZq4B8-qMZdFJIOJTDZIw_pXUew7igkylQRgFKyI1YGPviJf9R-RoqLf7X82xI17Q6CXdue5KWkJc4OBxylcBI508XvW2PD_CCSmWH-k7"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-black/60"></div>
+<div class="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur-md text-secondary font-label-sm text-label-sm font-semibold tracking-wider uppercase">4K Laser</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur-md text-tertiary font-label-sm text-label-sm">CineClassic</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">T18</span>
+</div>
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-on-surface">
+<span class="font-label-sm text-label-sm bg-surface-container-high/80 backdrop-blur-md px-2 py-0.5 rounded text-tertiary">126 phút • Phụ đề tiếng Việt</span>
+<div class="flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-secondary text-[14px]">star</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">7.9</span>
+</div>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold tracking-wide">Hậu tận thế / Sci-Fi / Giật gân</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Chuyến Tàu Băng Giá (4K)</h3>
+<p class="font-body-sm text-body-sm text-tertiary">Đạo diễn: Bong Joon Ho • Diễn viên: Chris Evans, Song Kang-ho</p>
+</div>
+<div class="flex flex-col gap-1.5 pt-space-xs">
+<span class="font-label-sm text-label-sm text-tertiary">Suất chiếu kế tiếp:</span>
+<div class="flex flex-wrap gap-1.5">
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm transition-colors">18:00</button>
+<button class="px-2.5 py-1 rounded bg-secondary-container/20 text-secondary hover:bg-secondary-container hover:text-on-secondary font-label-sm text-label-sm font-semibold transition-colors">21:00 (Director Cut)</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm transition-colors">23:30</button>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-space-xs">
+<a class="flex-1 py-2 px-space-md rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold text-center hover:bg-inverse-primary transition-colors" data-path="seat-selection" href="movies.html">
+              Xem Lịch Chiếu &amp; Đặt Vé
+            </a>
+<button aria-label="Lưu phim vào danh sách xem" class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-tertiary hover:text-primary hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Movie Card 7: Exhuma -->
+<article class="group rounded-2xl bg-surface-container-low overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="relative w-full aspect-[2/3] overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Official creepy movie poster for Korean supernatural thriller Exhuma, shamans performing ritual over unearthed mysterious coffin in mist shrouded deep forest mountain graveyard, ominous dark soil, chilling cold blue and obsidian palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvgkfZOMu8VJEfUrKv8Dr1shB5jVAZZ-l39eQH_eMwYiUd-yjPoSwpLPjClpst4goAkz9YNAvHwyxVyRaBMeqQr1gNzNKykrw3ZFrxvEppfgo5X8TecCtNlPr0byAvori9VYUmSYDv9fUMXsQcPs9zZfVbMyeE1PXEtYkHmDrG4bvCSjsw3uGnY3VXoFougHB227lSJn-3wY4CPQ7pzbjVnBgQ_opGSJHzyr7vqwRVeelpw47mwoyz"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-black/60"></div>
+<div class="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur-md text-secondary font-label-sm text-label-sm font-semibold tracking-wider uppercase">Dolby Cinema</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur-md text-tertiary font-label-sm text-label-sm">ATMOS</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">T18</span>
+</div>
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-on-surface">
+<span class="font-label-sm text-label-sm bg-surface-container-high/80 backdrop-blur-md px-2 py-0.5 rounded text-tertiary">134 phút • Tiếng Hàn - Phụ đề</span>
+<div class="flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-secondary text-[14px]">star</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">8.4</span>
+</div>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold tracking-wide">Kinh dị tâm linh / Bí ẩn</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Exhuma: Quật Mộ Trùng Ma</h3>
+<p class="font-body-sm text-body-sm text-tertiary">Đạo diễn: Jang Jae-hyun • Diễn viên: Choi Min-sik, Kim Go-eun</p>
+</div>
+<div class="flex flex-col gap-1.5 pt-space-xs">
+<span class="font-label-sm text-label-sm text-tertiary">Suất chiếu kế tiếp:</span>
+<div class="flex flex-wrap gap-1.5">
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm transition-colors">17:15</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm transition-colors">19:45</button>
+<button class="px-2.5 py-1 rounded bg-secondary-container/20 text-secondary hover:bg-secondary-container hover:text-on-secondary font-label-sm text-label-sm font-semibold transition-colors">22:15 (Midnight)</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm transition-colors">00:30</button>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-space-xs">
+<a class="flex-1 py-2 px-space-md rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold text-center hover:bg-inverse-primary transition-colors" data-path="seat-selection" href="movies.html">
+              Xem Lịch Chiếu &amp; Đặt Vé
+            </a>
+<button aria-label="Lưu phim vào danh sách xem" class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-tertiary hover:text-primary hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Movie Card 8: Past Lives -->
+<article class="group rounded-2xl bg-surface-container-low overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="relative w-full aspect-[2/3] overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Official film poster for A24 Past Lives, man and woman standing together on New York City subway platform looking tenderly at each other, subtle reflections on subway train glass, warm 35mm film grain, melancholic poetic romance vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9zoL-yVTRFjWzACAKvZHmxKTCdZvCpyXf3f_U7HBgK19UZzc0Leob_HB5BlLvDiOLny37NlhJBfRlM3uKN55UvlXQi6y9NqQ5AHM_znysHJ7dDC8oCUX8Irbp0rFaDzweyIxxkvc_HpmMFEWYsKgz5PAA9ZsrXP4fM4ZiB99UCYjaSbz_faHq69crEq7m1PzpC1voTRIWjBLZFFWVkW__MvnqEtfbIYXVCpB7fY0hCHzyVctQSQY8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-black/60"></div>
+<div class="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur-md text-secondary font-label-sm text-label-sm font-semibold tracking-wider uppercase">Boutique VIP</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur-md text-tertiary font-label-sm text-label-sm">A24 Select</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-tertiary-fixed font-label-sm text-label-sm font-bold">T13</span>
+</div>
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-on-surface">
+<span class="font-label-sm text-label-sm bg-surface-container-high/80 backdrop-blur-md px-2 py-0.5 rounded text-tertiary">106 phút • Tiếng Hàn &amp; Anh</span>
+<div class="flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-secondary text-[14px]">star</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">8.6</span>
+</div>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold tracking-wide">Lãng mạn / Tâm lý nghệ thuật</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Past Lives: Muôn Kiếp Nhân Duyên</h3>
+<p class="font-body-sm text-body-sm text-tertiary">Đạo diễn: Celine Song • Diễn viên: Greta Lee, Teo Yoo</p>
+</div>
+<div class="flex flex-col gap-1.5 pt-space-xs">
+<span class="font-label-sm text-label-sm text-tertiary">Suất chiếu kế tiếp:</span>
+<div class="flex flex-wrap gap-1.5">
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm transition-colors">15:45</button>
+<button class="px-2.5 py-1 rounded bg-secondary-container/20 text-secondary hover:bg-secondary-container hover:text-on-secondary font-label-sm text-label-sm font-semibold transition-colors">18:30 (VIP Suite)</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm transition-colors">20:50</button>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-space-xs">
+<a class="flex-1 py-2 px-space-md rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold text-center hover:bg-inverse-primary transition-colors" data-path="seat-selection" href="movies.html">
+              Xem Lịch Chiếu &amp; Đặt Vé
+            </a>
+<button aria-label="Lưu phim vào danh sách xem" class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-tertiary hover:text-primary hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Movie Card 9: Furiosa -->
+<article class="group rounded-2xl bg-surface-container-low overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="relative w-full aspect-[2/3] overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Official high octane movie poster for Furiosa A Mad Max Saga, Anya Taylor-Joy with shorn hair and mechanical arm standing amidst post-apocalyptic explosive desert wasteland, chrome war rigs, blistering fiery orange and deep charcoal tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpvbXQEqYTkWNzaaIc99jxD1fXFjl2rSPa3Jc6LQTuSSPvwQ4NmROX9jb-k4kMKnuVJYLy1E2yMi7eApzNPoarmXwZifPRPBFp_uF9RoBjln4rLy_nfqKdKEV1zi1AmrxxSH1rMylZw3uLEnpJrfQjBS6ou76b9TILsFLXrv0Dd9t5bLq7E0uWvPzPAAGdPBRJ2B7sD4CnSWDyw-hOiNm9iTeygYv21xW6QPq75Gx57jK3bDwBL8vJ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-black/60"></div>
+<div class="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur-md text-secondary font-label-sm text-label-sm font-semibold tracking-wider uppercase">IMAX Laser</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur-md text-tertiary font-label-sm text-label-sm">Dolby Vision</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">T18</span>
+</div>
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-on-surface">
+<span class="font-label-sm text-label-sm bg-surface-container-high/80 backdrop-blur-md px-2 py-0.5 rounded text-tertiary">148 phút • Tiếng Anh</span>
+<div class="flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-secondary text-[14px]">star</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">8.3</span>
+</div>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold tracking-wide">Hành động sinh tồn / Viễn tưởng</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Furiosa: Câu Chuyện Từ Mad Max</h3>
+<p class="font-body-sm text-body-sm text-tertiary">Đạo diễn: George Miller • Diễn viên: Anya Taylor-Joy, Chris Hemsworth</p>
+</div>
+<div class="flex flex-col gap-1.5 pt-space-xs">
+<span class="font-label-sm text-label-sm text-tertiary">Suất chiếu kế tiếp:</span>
+<div class="flex flex-wrap gap-1.5">
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm transition-colors">16:00</button>
+<button class="px-2.5 py-1 rounded bg-secondary-container/20 text-secondary hover:bg-secondary-container hover:text-on-secondary font-label-sm text-label-sm font-semibold transition-colors">19:15 (IMAX 3D)</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm transition-colors">22:00</button>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-space-xs">
+<a class="flex-1 py-2 px-space-md rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold text-center hover:bg-inverse-primary transition-colors" data-path="seat-selection" href="movies.html">
+              Xem Lịch Chiếu &amp; Đặt Vé
+            </a>
+<button aria-label="Lưu phim vào danh sách xem" class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-tertiary hover:text-primary hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+<!-- Pagination & Catalog Counter -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-xl pb-space-lg">
+<span class="font-body-sm text-body-sm text-tertiary">Trang 1 / 2 • Hiển thị 9 trên 18 phim đang chiếu</span>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-space-sm rounded bg-surface-container-low text-tertiary/40 font-label-md text-label-md cursor-not-allowed" disabled="" type="button">
+          Trang trước
+        </button>
+<button class="px-space-md py-space-sm rounded bg-primary-container text-on-primary-container font-label-md text-label-md font-bold" type="button">
+          1
+        </button>
+<button class="px-space-md py-space-sm rounded bg-surface-container-low text-tertiary hover:bg-surface-container font-label-md text-label-md" type="button">
+          2
+        </button>
+<button class="px-space-md py-space-sm rounded bg-surface-container-high text-on-surface hover:bg-surface-container-highest font-label-md text-label-md" type="button">
+          Trang tiếp theo
+        </button>
+</div>
+</div>
+</section>
+<!-- CineScale Luxury Assurance & Technology Banner -->
+<section class="w-full bg-surface-container-lowest py-space-xl">
+<div class="px-margin flex flex-col md:flex-row items-center justify-between gap-space-lg">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary text-[28px]">diamond</span>
+</div>
+<div class="flex flex-col">
+<h4 class="font-title-md text-title-md text-on-surface font-semibold">Đặc Quyền CineScale Black Tier &amp; VIP Box</h4>
+<p class="font-body-sm text-body-sm text-tertiary">Đặt trước ghế Sofa đôi Recliner kèm dịch vụ Butler phục vụ ẩm thực chuẩn Michelin tận chỗ ngồi.</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-space-md">
+<a class="px-space-lg py-space-sm rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-container-highest transition-colors flex items-center gap-space-xs" data-path="vip-concierge" href="movies.html">
+<span class="material-symbols-outlined text-secondary text-[18px]">room_service</span>
+<span>Khám Phá Dịch Vụ VIP Concierge</span>
+</a>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-surface-container-lowest mt-auto"><div class="w-full px-margin py-space-xl flex flex-col gap-space-xl"><div class="flex flex-col md:flex-row items-center justify-between gap-space-lg"><div class="flex flex-col items-center md:items-start gap-space-xs"><div class="flex items-center gap-space-xs"><div class="w-6 h-6 rounded bg-surface-container-high flex items-center justify-center"><span class="material-symbols-outlined text-primary text-[16px]">crop_square</span></div><span class="font-title-md text-title-md uppercase tracking-wider text-on-surface">CINESCALE</span></div><p class="font-body-sm text-body-sm text-tertiary">The architectural standard for luxury cinema exhibition.</p></div><div class="flex flex-wrap items-center justify-center gap-space-sm"><div class="px-space-md py-space-xs rounded bg-surface-container-low text-tertiary font-label-sm text-label-sm uppercase tracking-widest">IMAX with Laser</div><div class="px-space-md py-space-xs rounded bg-surface-container-low text-tertiary font-label-sm text-label-sm uppercase tracking-widest">Dolby Cinema</div><div class="px-space-md py-space-xs rounded bg-surface-container-low text-tertiary font-label-sm text-label-sm uppercase tracking-widest">4DX ScreenX</div><div class="px-space-md py-space-xs rounded bg-surface-container-low text-secondary font-label-sm text-label-sm uppercase tracking-widest">VIP Suites</div></div></div><div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-lg"><p class="font-label-sm text-label-sm text-tertiary">© 2025 CineScale Theatres Corporation. All rights reserved.</p><div class="flex items-center gap-space-lg"><a class="font-label-sm text-label-sm text-tertiary hover:text-on-surface transition-colors" data-path="terms-of-service" href="movies.html">Terms of Service</a><a class="font-label-sm text-label-sm text-tertiary hover:text-on-surface transition-colors" data-path="privacy-policy" href="movies.html">Privacy Policy</a><a class="font-label-sm text-label-sm text-tertiary hover:text-on-surface transition-colors" data-path="vip-concierge" href="movies.html">VIP Concierge</a></div></div></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. Movie Data Dictionary
+  const movieData = {
+    'dune': {
+      title: 'Dune: Part Two',
+      runtime: '166 mins',
+      rating: 'T16',
+      hall: 'Grand Hall 01',
+      format: 'IMAX Laser 4K',
+      posterUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDujjrckj3QZ7TDuZppqJIX0Wk5MoxRlxuDztnlZ064ZVk9W3sIvBxf5qJR0Iy5BPn1i-rwySYwSxNxhsIsNQaex1C4ClaoAxW30cONUMQx0pX9g82xgWsiIs3p9Pm5_voJxTxSckbQKD2m57fcFgzf0JSKv6SPLSCiebl1dSsCpYKHKADc9FHUX9dZYnGz-p7m4ZRs3x2BcyvAEA9WZBE8o8jfqxdTaciWoZlOG6pEG9StxWSDWwgc'
+    },
+    'oppenheimer': {
+      title: 'Oppenheimer',
+      runtime: '180 mins',
+      rating: 'T18',
+      hall: 'Grand Hall 02',
+      format: 'IMAX 70mm',
+      posterUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCs973CvDX0FhzV3ckUr9rpzjD8y7mTd2UFonmSAsrb-xilzPXhmJX415DYBjyHMA1ohgJ5eXuGPgmwuwBIdc_uiIRpJJWDjMQKS8s7Iv82PhUYMDrzaDS6GYyA2FzNkRGgIfjaQ12MUXHdQeRA020oIM2ocwqzvySttDZ8hjWiuCOY9SUunLB32_1eD-mBg5Zqwd0tI-3ZGFb9cQKzI6ZFoBVYN29PDumTFhXbcGM4n9aCOGbfd7xb'
+    },
+    'godzilla': {
+      title: 'Godzilla x Kong: Đế Chế Mới',
+      runtime: '115 mins',
+      rating: 'T13',
+      hall: 'Hall 03',
+      format: '4DX 3D Laser',
+      posterUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBoakK9uNJ3BUHoIYUADaKKZmA3HOHnGJZq3RuIH4L4PUCvs-H8gJpBMAzW8WZxfzWJWer4MEIkD0Lhti0-ANlRKMQ7eM8L6eU3jsrhy5gypScsX88T05MBTXrfiYL29Jn1T91Iw2pKwkY5sdPxkX1W8yESBifxS82dN_e38sBZCKf-4BGGNlKG9t6Tqzn9SD_lGolDvHgni781BfbxK9fV2CuLLW8JMUGgJY_22ydmAAxkuQUxdhPa'
+    },
+    'mai': {
+      title: 'Mai (Trấn Thành)',
+      runtime: '131 mins',
+      rating: 'T18',
+      hall: 'Hall 04',
+      format: 'Dolby Atmos',
+      posterUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBOstkD8z6WcvYQHQSC_uan3gFr39cwwNopd0ikUvKLBc_gnYr68d-wOYOKb81QYjNzvdsLOpwZivIDW-zDozMNLImjOPLkVEJCGP2Qc450VE4r1OqQuHFJ-FAXUL4DfzmRjQDgti63aMhCJCIrS3iNugwwfWEwl6Ujdgt1XT6uSL6hEoJYNrOWUElOAHJ2xHBXVJmcDwB1RmDxJ-CLyqPhoEUQIb4QOF8qo8r11ZDWvObKDSoczzoU'
+    },
+    'panda': {
+      title: 'Kung Fu Panda 4',
+      runtime: '94 mins',
+      rating: 'P',
+      hall: 'Hall 05',
+      format: '2D Digital Lồng Tiếng',
+      posterUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCkoy5cg0XVjmCI_4zLeZ_OYNDFtkfrg8JgWMtyFMG_l1sVl0-yNNOeoMc-3nbtzbOGZs4RjGviFx9xduOtW80tOAB6nR_tuwt9QGF-yYUheUhcsw4krBJvBqZmER15KctJmmiP-GzMUZlWJNPZjkIbVrB2ouOVaU0nr8__9commzPtf_Q8CAWzgaLsfnHkE0VKa-kjHghPSAWBxtwlGbQcsXj-AvaXQJqYSWvCDFbesqgB_SjhL-5O'
+    },
+    'exhuma': {
+      title: 'Exhuma: Quật Mộ Trùng Ma',
+      runtime: '134 mins',
+      rating: 'T16',
+      hall: 'Hall 02',
+      format: 'IMAX Laser Sub',
+      posterUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCvgkfZOMu8VJEfUrKv8Dr1shB5jVAZZ-l39eQH_eMwYiUd-yjPoSwpLPjClpst4goAkz9YNAvHwyxVyRaBMeqQr1gNzNKykrw3ZFrxvEppfgo5X8TecCtNlPr0byAvori9VYUmSYDv9fUMXsQcPs9zZfVbMyeE1PXEtYkHmDrG4bvCSjsw3uGnY3VXoFougHB227lSJn-3wY4CPQ7pzbjVnBgQ_opGSJHzyr7vqwRVeelpw47mwoyz'
+    },
+    'furiosa': {
+      title: 'Furiosa: Câu Chuyện Từ Mad Max',
+      runtime: '148 mins',
+      rating: 'T18',
+      hall: 'Grand Hall 01',
+      format: 'IMAX Laser 4K',
+      posterUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBpvbXQEqYTkWNzaaIc99jxD1fXFjl2rSPa3Jc6LQTuSSPvwQ4NmROX9jb-k4kMKnuVJYLy1E2yMi7eApzNPoarmXwZifPRPBFp_uF9RoBjln4rLy_nfqKdKEV1zi1AmrxxSH1rMylZw3uLEnpJrfQjBS6ou76b9TILsFLXrv0Dd9t5bLq7E0uWvPzPAAGdPBRJ2B7sD4CnSWDyw-hOiNm9iTeygYv21xW6QPq75Gx57jK3bDwBL8vJ'
+    }
+  };
+
+  function selectMovieAndBook(title, showtime) {
+    let matched = movieData['dune'];
+    const lower = title.toLowerCase();
+    for (const key in movieData) {
+      if (lower.includes(key)) {
+        matched = movieData[key];
+        break;
+      }
+    }
+
+    const booking = {
+      movie: {
+        title: title || matched.title,
+        runtime: matched.runtime || '130 mins',
+        rating: matched.rating || 'T16',
+        hall: matched.hall || 'Grand Hall 01',
+        format: matched.format || 'IMAX Laser',
+        posterUrl: matched.posterUrl
+      },
+      pricing: { standard: 7.50, vip: 10.50, couple: 18.00, convenienceFee: 1.50 },
+      selectedDate: 'Thu, Oct 22',
+      currentShowtime: {
+        id: 'st-' + (showtime ? showtime.replace(':', '') : '1715'),
+        time: showtime || '17:15',
+        hall: matched.hall || 'Grand Hall 01',
+        format: matched.format || 'IMAX Laser',
+        surcharge: 2.00
+      },
+      selectedSeats: [
+        { id: 'E07', row: 'E', num: '07', type: 'standard', price: 7.50 },
+        { id: 'E08', row: 'E', num: '08', type: 'standard', price: 7.50 }
+      ],
+      ticketsSubtotal: 15.00,
+      convenienceFee: 1.50,
+      surcharge: 2.00,
+      total: 18.50
+    };
+
+    localStorage.setItem('cinescale_booking', JSON.stringify(booking));
+    window.location.href = 'index.html';
+  }
+
+  // Bind all "Xem Lịch Chiếu & Đặt Vé" buttons
+  const articles = document.querySelectorAll('article');
+  articles.forEach(article => {
+    const titleEl = article.querySelector('h3');
+    const title = titleEl ? titleEl.textContent.trim() : 'Dune: Part Two';
+    const bookLink = article.querySelector('a[data-path="seat-selection"], a[href*="seat"]');
+    if (bookLink) {
+      bookLink.setAttribute('href', 'index.html');
+      bookLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        selectMovieAndBook(title, '17:15');
+      });
+    }
+
+    // Bind showtime buttons inside this article
+    const showtimeBtns = article.querySelectorAll('button');
+    showtimeBtns.forEach(btn => {
+      const txt = btn.textContent.trim();
+      if (/^\d{2}:\d{2}/.test(txt)) {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const time = txt.split(' ')[0];
+          selectMovieAndBook(title, time);
+        });
+      }
+    });
+  });
+
+  // Hero booking button
+  const heroBtn = document.getElementById('hero-book-ticket');
+  if (heroBtn) {
+    heroBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      selectMovieAndBook('Dune: Part Two', '17:15');
+    });
+  }
+});
+</script>
+
+</body></html>

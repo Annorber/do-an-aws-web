@@ -1,0 +1,621 @@
+  <!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+  <title>CineScale — Booking Confirmation & E-Ticket</title>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta content="web_standard" name="shell-type" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <style>
+    @layer base {
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        overscroll-behavior: none;
+      }
+
+      main>:first-child {
+        margin-top: 0 !important;
+      }
+
+      main>:last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script
+    id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-container": "#1c2028", "on-background": "#dfe2ee", "secondary-fixed-dim": "#ffb77d", "tertiary": "#bdc7d9", "surface-bright": "#353942", "secondary": "#ffb77d", "on-tertiary-container": "#fbfaff", "inverse-primary": "#be0037", "tertiary-fixed-dim": "#bdc7d9", "secondary-container": "#d97707", "on-tertiary": "#27313f", "on-tertiary-fixed": "#121c2a", "on-secondary-container": "#432100", "background": "#0f131c", "error": "#ffb4ab", "surface-tint": "#ffb3b6", "inverse-on-surface": "#2c3039", "surface-container-low": "#181c24", "surface-container-high": "#262a33", "primary-container": "#e11d48", "outline": "#ac8889", "tertiary-container": "#6a7485", "inverse-surface": "#dfe2ee", "surface-container-lowest": "#0a0e16", "on-primary-fixed-variant": "#920028", "on-surface-variant": "#e5bdbe", "secondary-fixed": "#ffdcc3", "on-tertiary-fixed-variant": "#3d4756", "surface-variant": "#31353e", "on-secondary-fixed-variant": "#6e3900", "error-container": "#93000a", "outline-variant": "#5c3f40", "surface": "#0f131c", "primary-fixed": "#ffdada", "on-primary": "#68001a", "on-primary-fixed": "#40000c", "on-primary-container": "#fffaf9", "on-error-container": "#ffdad6", "on-surface": "#dfe2ee", "primary-fixed-dim": "#ffb3b6", "on-error": "#690005", "surface-container-highest": "#31353e", "on-secondary-fixed": "#2f1500", "primary": "#ffb3b6", "tertiary-fixed": "#d9e3f6", "on-secondary": "#4d2600", "surface-dim": "#0f131c" }, borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, spacing: { "gutter-mobile": "1rem", "margin": "3rem", "margin-mobile": "1rem", "space-sm": "0.5rem", "space-lg": "1.5rem", "space-xs": "0.25rem", "space-md": "1rem", "gutter": "1.5rem", "space-xl": "2.5rem" }, fontFamily: { "body-lg": ["Inter"], "headline-md": ["Inter"], "headline-sm": ["Inter"], "headline-lg-mobile": ["Inter"], "display-mobile": ["Inter"], "headline-lg": ["Inter"], "label-lg": ["Inter"], "label-sm": ["Inter"], "title-md": ["Inter"], "label-md": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "display": ["Inter"] }, fontSize: { "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }], "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "display-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }], "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600" }], "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }], "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }], "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }], "display": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }] } } } }</script>
+</head>
+
+<body class="bg-surface font-body-md text-on-surface antialiased">
+  <header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl border-b border-surface-container-high">
+    <div class="h-20 w-full px-margin-mobile md:px-margin flex items-center justify-between gap-space-md"><a
+        href="index.html" class="flex items-center gap-space-sm transition-opacity hover:opacity-90 cursor-pointer"><div
+          class="w-8 h-8 rounded bg-primary-container flex items-center justify-center font-bold text-on-primary-container text-sm tracking-tighter shrink-0 shadow-md">CS</div><span
+          class="font-headline-sm text-headline-sm uppercase tracking-wider text-on-surface hidden sm:inline-block">CineScale</span></a>
+      <nav class="hidden xl:flex items-center gap-space-md"
+        data-active-classes="bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-lg shadow-sm">
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors rounded-lg"
+          data-path="now-showing" href="index.html">Now Showing</a><a
+          class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors rounded-lg"
+          data-path="seat-selection" href="index.html">Seat Selection</a><a
+          class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors rounded-lg"
+          data-path="fb-concessions" href="concessions.html">F&amp;B Concessions</a><a
+          class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors rounded-lg"
+          data-path="checkout" href="checkout.html">Checkout</a><a aria-current="page"
+          class="px-space-sm py-space-xs transition-colors bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-lg shadow-sm"
+          data-path="my-tickets" href="#">My Tickets</a>
+      </nav>
+      <div class="flex items-center gap-space-md">
+        <div
+          class="hidden md:flex items-center gap-space-xs px-space-sm py-space-xs bg-surface-container-low border border-surface-container-high rounded cursor-pointer text-on-surface hover:bg-surface-container transition-colors">
+          <span class="material-symbols-outlined text-[18px] text-secondary">location_on</span><span
+            class="font-label-md text-label-md">Ho Chi Minh City</span><span
+            class="material-symbols-outlined text-[16px] text-on-surface-variant">expand_more</span>
+        </div>
+        <div
+          class="hidden sm:flex items-center bg-surface-container-lowest border border-surface-container-high rounded px-space-sm py-space-xs focus-within:border-outline transition-colors">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant mr-space-xs">search</span><input
+            class="bg-transparent border-0 font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none w-28 lg:w-44 xl:w-48"
+            placeholder="Search film, cinema..." type="text" />
+        </div><a
+          class="bg-primary-container text-on-primary-container hover:bg-primary-container/90 font-label-md text-label-md px-space-md py-space-xs rounded-lg transition-colors flex items-center justify-center shrink-0"
+          data-path="sign-in" href="#">Sign In</a>
+        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span
+            class="material-symbols-outlined text-on-primary text-[18px]">person</span></div>
+      </div>
+    </div>
+  </header>
+  <main class="w-full pt-20 bg-surface min-h-[calc(100vh-80px)]">
+    <div class="flex flex-col w-full">
+      <!-- Subtle ambient decorative glow strictly contained -->
+      <div class="relative w-full overflow-hidden bg-surface pb-space-xl">
+        <div
+          class="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[360px] bg-primary-container/10 blur-[130px] pointer-events-none rounded-full">
+        </div>
+        <div
+          class="absolute top-96 right-10 w-96 h-96 bg-secondary-container/5 blur-[120px] pointer-events-none rounded-full">
+        </div>
+        <div class="relative w-full px-margin-mobile md:px-margin max-w-7xl mx-auto pt-space-lg">
+          <!-- Top Success Status Banner -->
+          <section
+            class="w-full flex flex-col md:flex-row md:items-center justify-between gap-space-md p-space-md bg-surface-container-low rounded-xl mb-space-lg shadow-xl">
+            <div class="flex items-start sm:items-center gap-space-md">
+              <div
+                class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-primary-container shadow-sm">
+                <span class="material-symbols-outlined text-[28px]"
+                  style="font-variation-settings: 'FILL' 1;">check_circle</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <div class="flex flex-wrap items-center gap-space-xs">
+                  <span class="font-headline-sm text-headline-sm text-on-surface">Payment Confirmed</span>
+                  <span
+                    class="px-space-xs py-0.5 rounded bg-surface-container-high font-label-sm text-label-sm tracking-wider uppercase text-secondary"><span
+                      id="confirm-order-id">Order #CS-892401</span></span>
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+                  A confirmation email with PDF passes and calendar invites has been sent to <span
+                    class="text-on-surface font-title-md"><span
+                      id="confirm-order-email">alex.tran@example.com</span></span>
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-space-sm shrink-0 self-end md:self-center">
+              <span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Paid
+                Total</span>
+              <span class="font-headline-md text-headline-md text-on-surface">$34.00</span>
+            </div>
+          </section>
+          <!-- Main Layout: 12-Column Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+            <!-- Left: Pass Card (Spans 7 Cols) -->
+            <div class="lg:col-span-7 flex flex-col w-full">
+              <!-- Obsidian Digital Boarding Ticket -->
+              <div class="w-full bg-surface-container rounded-xl overflow-hidden shadow-2xl relative">
+                <!-- Ticket Top Header -->
+                <div class="p-space-lg bg-surface-container-high flex items-center justify-between">
+                  <div class="flex items-center gap-space-sm">
+                    <span class="material-symbols-outlined text-primary-container text-[22px]">theaters</span>
+                    <span
+                      class="font-label-sm text-label-sm tracking-[0.2em] uppercase text-on-surface font-bold">CineScale
+                      Reserve Pass</span>
+                  </div>
+                  <div class="flex items-center gap-space-xs">
+                    <span
+                      class="px-space-sm py-1 rounded bg-surface-container-lowest font-label-sm text-label-sm tracking-widest uppercase text-secondary font-semibold">
+                      IMAX with Laser
+                    </span>
+                    <span
+                      class="px-space-xs py-1 rounded bg-surface-container-lowest font-label-sm text-label-sm uppercase text-on-surface-variant">
+                      Hall 01
+                    </span>
+                  </div>
+                </div>
+                <!-- Film Feature Block -->
+                <div class="p-space-lg flex flex-col sm:flex-row gap-space-lg items-start">
+                  <div
+                    class="relative w-28 sm:w-32 aspect-[2/3] rounded-lg overflow-hidden shrink-0 bg-surface-container-lowest shadow-md">
+                    <img id="pass-movie-poster" class="w-full h-full object-cover"
+                      data-alt="Cinematic movie poster for Dune Part Two featuring Paul Atreides and Chani standing against massive orange sand dunes under an alien sun, deep atmospheric sci-fi lighting, high contrast cinematic photography, ultra high resolution"
+                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnuWlj-j9J5BPyJ1-4x29vpO_Cyy7ZfFXzQZNiPFf6Aaj0KGhXfCwk3lCOoqPJiJLECt-Gbtrd2LZ2mbbfOaWVzzck4_DMecE3kb-7TmYcWdVVwCRkJ1U9-KwDGU9ew9k6JrUxbeaGXoVsrEqLLaiuX9LUcf0LkGfM5w-M0qkWv-aJZ935xzPYpM7CzQpRx-JcFjslip-ELsOiurUtcVAK1gG2sZfrzeR6bP0JVU8x9eoVVW6aHoSJ"
+                      onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuAWv-jOnuAXkTIAfimkbPAwh6hqwYQIsyYCIDqMlFH4cyBN4buvoms4Qnikb2DeDTRltX4Bb2Fm8IBbDjdXrK9UK3_TwgXINFSLQ7bkx0CycNCyFekFPLjvtJ1o9NwPT8E7DZYqHwie-2p521uC3uWbYjT3hmKeTJMJBnlZPqKm9-5fh6VWNQCRCoQAVsw0WIN_6UGf1nb6yrLYMZQ66D3Je-vtXbp1IFY3Ua1sNuyrgHlYSozRIRIt';" />
+                    <div
+                      class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/80 via-transparent to-transparent">
+                    </div>
+                  </div>
+                  <div class="flex flex-col flex-1 min-w-0">
+                    <div class="flex items-center gap-space-xs mb-space-xs">
+                      <span
+                        class="px-space-xs py-0.5 rounded bg-surface-container-lowest font-label-sm text-label-sm text-primary font-bold">T-16</span>
+                      <span class="font-body-sm text-body-sm text-on-surface-variant">166 Mins • English (VN Sub)</span>
+                    </div>
+                    <h1 class="font-headline-md text-headline-md text-on-surface font-bold truncate">Dune: Part Two</h1>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">Directed by Denis
+                      Villeneuve</p>
+                    <!-- Screening Metadata Grid -->
+                    <div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+                      <div class="flex flex-col">
+                        <span
+                          class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider">Date</span>
+                        <span class="font-title-md text-title-md text-on-surface">Thu, Oct 22, 2024</span>
+                      </div>
+                      <div class="flex flex-col">
+                        <span
+                          class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider">Showtime</span>
+                        <span class="font-title-md text-title-md text-primary font-semibold">17:15 <span
+                            class="font-body-sm text-body-sm text-on-surface-variant font-normal">(Doors
+                            16:45)</span></span>
+                      </div>
+                    </div>
+                    <div class="mt-space-sm pt-space-xs">
+                      <span
+                        class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider">Theatrical
+                        Complex</span>
+                      <p class="font-body-sm text-body-sm text-on-surface truncate">CineScale Landmark Atrium • L5, D1,
+                        Ho Chi Minh City</p>
+                    </div>
+                  </div>
+                </div>
+                <!-- Seat Placement and Addon Details -->
+                <div class="px-space-lg pb-space-md grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+                  <div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col">
+                    <span
+                      class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Auditorium</span>
+                    <span class="font-headline-sm text-headline-sm text-on-surface">Grand Hall 01</span>
+                    <span class="font-label-md text-label-md text-secondary mt-auto">Dolby Atmos Audio</span>
+                  </div>
+                  <div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col">
+                    <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Allocated
+                      Seats</span>
+                    <span class="font-headline-sm text-headline-sm text-primary">Row E • E07, E08</span>
+                    <span class="font-label-md text-label-md text-secondary-fixed mt-auto">VIP Prime Recliners</span>
+                  </div>
+                  <div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col">
+                    <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">F&amp;B
+                      Concessions</span>
+                    <span class="font-title-md text-title-md text-on-surface truncate">1x Epic Duo Combo</span>
+                    <span class="font-label-md text-label-md text-on-surface-variant mt-auto">Express Counter B</span>
+                  </div>
+                </div>
+                <!-- Authentic Perforation Divider with Circular Notches -->
+                <div class="relative w-full flex items-center justify-between py-space-xs my-space-xs">
+                  <!-- Left Notch cut into surface -->
+                  <div class="w-6 h-10 bg-surface rounded-r-full -ml-3"></div>
+                  <!-- Hairline Dashed Perforation -->
+                  <div
+                    class="flex-1 h-px bg-surface-container-highest border-t border-dashed border-outline-variant/60 mx-space-sm">
+                  </div>
+                  <!-- Right Notch cut into surface -->
+                  <div class="w-6 h-10 bg-surface rounded-l-full -mr-3"></div>
+                </div>
+                <!-- Bottom Admission & Scanning Area -->
+                <div
+                  class="p-space-lg bg-surface-container-low flex flex-col md:flex-row items-center justify-between gap-space-lg">
+                  <!-- Left: QR Code Block -->
+                  <div class="flex flex-col items-center sm:items-start text-center sm:text-left">
+                    <div class="p-space-sm bg-white rounded-lg shadow-xl inline-block">
+                      <!-- Sharp geometric custom SVG QR Code representation -->
+                      <svg class="w-36 h-36 text-surface-container-lowest" fill="currentColor" viewbox="0 0 100 100">
+                        <!-- Corner Finder Top Left -->
+                        <rect fill="black" height="26" width="26" x="5" y="5"></rect>
+                        <rect fill="white" height="20" width="20" x="8" y="8"></rect>
+                        <rect fill="black" height="12" width="12" x="12" y="12"></rect>
+                        <!-- Corner Finder Top Right -->
+                        <rect fill="black" height="26" width="26" x="69" y="5"></rect>
+                        <rect fill="white" height="20" width="20" x="72" y="8"></rect>
+                        <rect fill="black" height="12" width="12" x="76" y="12"></rect>
+                        <!-- Corner Finder Bottom Left -->
+                        <rect fill="black" height="26" width="26" x="5" y="69"></rect>
+                        <rect fill="white" height="20" width="20" x="8" y="72"></rect>
+                        <rect fill="black" height="12" width="12" x="12" y="76"></rect>
+                        <!-- Data Blocks Pattern (Abstracted Crisp Matrix) -->
+                        <rect fill="black" height="6" width="6" x="36" y="8"></rect>
+                        <rect fill="black" height="12" width="6" x="46" y="8"></rect>
+                        <rect fill="black" height="6" width="8" x="56" y="14"></rect>
+                        <rect fill="black" height="6" width="12" x="8" y="36"></rect>
+                        <rect fill="black" height="8" width="6" x="24" y="36"></rect>
+                        <rect fill="black" height="6" width="16" x="14" y="46"></rect>
+                        <rect fill="black" height="6" width="6" x="36" y="36"></rect>
+                        <rect fill="black" height="12" width="12" x="46" y="36"></rect>
+                        <rect fill="black" height="16" width="6" x="62" y="36"></rect>
+                        <rect fill="black" height="6" width="8" x="72" y="36"></rect>
+                        <rect fill="black" height="8" width="8" x="84" y="44"></rect>
+                        <rect fill="black" height="6" width="14" x="36" y="54"></rect>
+                        <rect fill="black" height="14" width="6" x="54" y="52"></rect>
+                        <rect fill="black" height="6" width="12" x="64" y="56"></rect>
+                        <rect fill="black" height="14" width="6" x="36" y="68"></rect>
+                        <rect fill="black" height="6" width="14" x="46" y="74"></rect>
+                        <rect fill="black" height="12" width="8" x="64" y="70"></rect>
+                        <rect fill="black" height="8" width="16" x="76" y="66"></rect>
+                        <rect fill="black" height="14" width="6" x="76" y="78"></rect>
+                        <rect fill="black" height="8" width="8" x="86" y="84"></rect>
+                      </svg>
+                    </div>
+                    <span class="mt-space-xs font-label-sm text-label-sm tracking-wide text-on-surface-variant">
+                      Scan at Turnstile 01 &amp; Concessions
+                    </span>
+                  </div>
+                  <!-- Right: Verification Codes & Barcode -->
+                  <div class="flex flex-col flex-1 w-full justify-between sm:pl-space-md">
+                    <div class="flex flex-col">
+                      <span
+                        class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Reference
+                        Identifier</span>
+                      <div class="flex items-center gap-space-xs mt-1">
+                        <span
+                          class="font-headline-sm text-headline-sm text-on-surface font-mono tracking-wider font-bold"
+                          id="bookingRef">
+                          CS-892401-IMX
+                        </span>
+                        <button
+                          class="px-space-xs py-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface transition-colors flex items-center gap-1"
+                          id="copyBtn"
+                          onclick="copyBookingRef()"
+                          title="Copy Reference">
+                          <span class="material-symbols-outlined text-[16px]">content_copy</span>
+                        </button>
+                        <span class="hidden font-label-sm text-label-sm text-primary font-medium"
+                          id="copyFeedback">Copied!</span>
+                      </div>
+                    </div>
+                    <!-- Linear Security Barcode Pattern -->
+                    <div class="my-space-md">
+                      <div
+                        class="w-full h-11 bg-surface-container-lowest p-1 rounded flex items-center justify-between gap-[2px] overflow-hidden opacity-90">
+                        <div class="w-[3px] h-full bg-on-surface"></div>
+                        <div class="w-[1px] h-full bg-on-surface"></div>
+                        <div class="w-[4px] h-full bg-on-surface"></div>
+                        <div class="w-[2px] h-full bg-on-surface"></div>
+                        <div class="w-[1px] h-full bg-on-surface"></div>
+                        <div class="w-[5px] h-full bg-on-surface"></div>
+                        <div class="w-[2px] h-full bg-on-surface"></div>
+                        <div class="w-[1px] h-full bg-on-surface"></div>
+                        <div class="w-[3px] h-full bg-on-surface"></div>
+                        <div class="w-[6px] h-full bg-on-surface"></div>
+                        <div class="w-[1px] h-full bg-on-surface"></div>
+                        <div class="w-[3px] h-full bg-on-surface"></div>
+                        <div class="w-[4px] h-full bg-on-surface"></div>
+                        <div class="w-[1px] h-full bg-on-surface"></div>
+                        <div class="w-[2px] h-full bg-on-surface"></div>
+                        <div class="w-[5px] h-full bg-on-surface"></div>
+                        <div class="w-[2px] h-full bg-on-surface"></div>
+                        <div class="w-[1px] h-full bg-on-surface"></div>
+                        <div class="w-[4px] h-full bg-on-surface"></div>
+                        <div class="w-[2px] h-full bg-on-surface"></div>
+                        <div class="w-[1px] h-full bg-on-surface"></div>
+                        <div class="w-[3px] h-full bg-on-surface"></div>
+                        <div class="w-[4px] h-full bg-on-surface"></div>
+                        <div class="w-[2px] h-full bg-on-surface"></div>
+                        <div class="w-[1px] h-full bg-on-surface"></div>
+                        <div class="w-[3px] h-full bg-on-surface"></div>
+                      </div>
+                      <div class="flex items-center justify-between mt-1">
+                        <span class="font-label-sm text-label-sm font-mono text-on-surface-variant">SEC-VERIFIED
+                          #9940-2024</span>
+                        <span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+                          <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Gate Auto-Valid
+                        </span>
+                      </div>
+                    </div>
+                    <div
+                      class="flex items-center justify-between pt-space-xs text-on-surface-variant font-label-sm text-label-sm">
+                      <span>Guest: Alex Tran</span>
+                      <span>Issued: Oct 22, 14:20 ICT</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Quick Action Buttons Beneath Pass -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-space-xs mt-space-md">
+                <!-- Apple Wallet -->
+                <button
+                  class="flex items-center justify-center gap-space-xs px-space-md py-space-sm bg-surface-container rounded-lg hover:bg-surface-container-high transition-colors text-on-surface shadow-sm">
+                  <span class="material-symbols-outlined text-[18px]">wallet</span>
+                  <span class="font-label-md text-label-md">Apple Wallet</span>
+                </button>
+                <!-- Google Wallet -->
+                <button
+                  class="flex items-center justify-center gap-space-xs px-space-md py-space-sm bg-surface-container rounded-lg hover:bg-surface-container-high transition-colors text-on-surface shadow-sm">
+                  <span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+                  <span class="font-label-md text-label-md">Google Wallet</span>
+                </button>
+                <!-- Download PDF -->
+                <button
+                  class="flex items-center justify-center gap-space-xs px-space-md py-space-sm bg-surface-container rounded-lg hover:bg-surface-container-high transition-colors text-on-surface shadow-sm">
+                  <span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+                  <span class="font-label-md text-label-md">PDF Pass</span>
+                </button>
+                <!-- Add to Calendar -->
+                <button
+                  class="flex items-center justify-center gap-space-xs px-space-md py-space-sm bg-surface-container rounded-lg hover:bg-surface-container-high transition-colors text-on-surface shadow-sm">
+                  <span class="material-symbols-outlined text-[18px]">event</span>
+                  <span class="font-label-md text-label-md">Add Calendar</span>
+                </button>
+              </div>
+            </div>
+            <!-- Right: Actions, Companion Sharing & Logistics (Spans 5 Cols) -->
+            <div class="lg:col-span-5 flex flex-col gap-space-md">
+              <!-- Companion Ticket Share Section -->
+              <div class="p-space-lg bg-surface-container rounded-xl shadow-lg flex flex-col">
+                <div class="flex items-center justify-between pb-space-sm">
+                  <div class="flex items-center gap-space-xs">
+                    <span class="material-symbols-outlined text-secondary text-[22px]">share</span>
+                    <h2 class="font-headline-sm text-headline-sm text-on-surface">Share Ticket with Guest</h2>
+                  </div>
+                  <span
+                    class="px-space-xs py-0.5 rounded bg-surface-container-high font-label-sm text-label-sm text-secondary font-medium">Seat
+                    E08</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+                  Going together? Beam a separate mobile pass for seat E08 straight to your friend's smartphone.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-space-xs mb-space-sm">
+                  <input
+                    class="bg-surface-container-lowest rounded px-space-sm py-space-xs font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant flex-1 focus:outline-none"
+                    placeholder="Friend's phone or email..." type="text" />
+                  <button
+                    class="px-space-md py-space-xs bg-primary-container hover:bg-primary-container/90 text-on-primary-container rounded font-label-md text-label-md transition-colors shrink-0">
+                    Send Pass
+                  </button>
+                </div>
+                <div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm">
+                  <span class="material-symbols-outlined text-[16px] text-secondary">check</span>
+                  <span>Seat E07 remains securely tied to your CineScale profile.</span>
+                </div>
+              </div>
+              <!-- Auditorium Amenities & Arrival Instructions Bento -->
+              <div class="p-space-lg bg-surface-container rounded-xl shadow-lg flex flex-col gap-space-md">
+                <h3 class="font-title-md text-title-md text-on-surface font-semibold flex items-center gap-space-xs">
+                  <span class="material-symbols-outlined text-primary-container text-[20px]">info</span>
+                  Theatrical Arrival &amp; Logistics
+                </h3>
+                <!-- 1. Parking Validation -->
+                <div class="p-space-sm bg-surface-container-low rounded-lg flex items-start gap-space-sm">
+                  <div
+                    class="w-9 h-9 rounded bg-surface-container flex items-center justify-center shrink-0 text-secondary">
+                    <span class="material-symbols-outlined text-[20px]">local_parking</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <span class="font-title-md text-title-md text-on-surface">Complimentary 3-Hour Parking</span>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">
+                      Scan this pass at Basement B2/B3 validator kiosks prior to exiting Landmark Tower.
+                    </p>
+                  </div>
+                </div>
+                <!-- 2. Venue Location & Map Preview -->
+                <div class="p-space-sm bg-surface-container-low rounded-lg flex flex-col gap-space-xs">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-space-xs">
+                      <span class="material-symbols-outlined text-secondary text-[20px]">near_me</span>
+                      <span class="font-title-md text-title-md text-on-surface">Auditorium Access</span>
+                    </div>
+                    <a class="font-label-sm text-label-sm text-primary hover:underline" href="#map">Get Directions</a>
+                  </div>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Express Escalator from 4th Floor Food Court straight into Grand Hall 01 Level 5.
+                  </p>
+                  <!-- Map Container with data-location -->
+                  <div
+                    class="w-full h-32 rounded-lg bg-surface-container-lowest bg-cover bg-center mt-space-xs relative overflow-hidden"
+                    data-location="Landmark 81, Ho Chi Minh City">
+                    <div class="absolute inset-0 bg-surface/40 flex items-center justify-center">
+                      <div
+                        class="px-space-sm py-1 rounded bg-surface-container-highest/90 text-on-surface font-label-sm text-label-sm flex items-center gap-1 backdrop-blur-md">
+                        <span class="material-symbols-outlined text-[16px] text-primary-container">location_on</span>
+                        CineScale Landmark Atrium L5
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- 3. Policy & Reschedule Notice -->
+                <div class="p-space-sm bg-surface-container-low rounded-lg flex items-start gap-space-sm">
+                  <div
+                    class="w-9 h-9 rounded bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant">
+                    <span class="material-symbols-outlined text-[20px]">history_toggle_off</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <div class="flex items-center gap-space-xs">
+                      <span class="font-title-md text-title-md text-on-surface">Flexible Rescheduling</span>
+                      <span
+                        class="px-1.5 py-0.5 rounded bg-surface-container-high text-secondary font-label-sm text-label-sm">Active</span>
+                    </div>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                      Full CineScale credit exchange or cancellation permitted until <span
+                        class="text-on-surface font-semibold">16:15 Today</span> (60 minutes prior to curtain call).
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <!-- Secondary Flow Buttons -->
+              <div class="flex items-center gap-space-sm w-full">
+                <a class="flex-1 py-space-sm px-space-md rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors text-center font-label-md text-label-md text-on-surface"
+                  data-path="now-showing" href="index.html">
+                  Explore More Movies
+                </a>
+                <a class="flex-1 py-space-sm px-space-md rounded-lg bg-surface-container-high hover:bg-surface-bright transition-colors text-center font-label-md text-label-md text-on-surface font-semibold"
+                  data-path="my-tickets" href="#">
+                  View Ticket Vault
+                </a>
+              </div>
+            </div>
+          </div>
+          <!-- Additional Perks Bar: Theatrical VIP Concession Status -->
+          <section
+            class="mt-space-xl p-space-lg bg-surface-container-low rounded-xl flex flex-col md:flex-row items-center justify-between gap-space-md">
+            <div class="flex items-center gap-space-md">
+              <div
+                class="w-12 h-12 rounded-lg bg-secondary-container/20 text-secondary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[26px]">fastfood</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-title-md text-title-md text-on-surface font-semibold">F&amp;B Pre-Order Queue Status:
+                  Order #E-44</span>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">
+                  1x Epic Duo (Truffle Popcorn + 2x Large Sparkling Sodas). Your order will be prepared 15 mins before
+                  showtime.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-space-sm shrink-0">
+              <span
+                class="px-space-sm py-space-xs rounded bg-surface-container font-label-sm text-label-sm text-secondary uppercase tracking-widest font-bold">
+                Counter FastLane B
+              </span>
+              <button
+                class="px-space-md py-space-xs rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors">
+                Modify Flavors
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="w-full bg-surface-container-lowest border-t border-surface-container-high py-space-xl">
+    <div class="w-full px-margin-mobile md:px-margin">
+      <div
+        class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center pb-space-lg border-b border-surface-container-high">
+        <div class="md:col-span-4 flex items-center gap-space-sm"><div
+            class="w-6 h-6 rounded bg-primary-container flex items-center justify-center font-bold text-on-primary-container text-xs shrink-0 shadow-sm">CS</div><span
+            class="font-headline-sm text-headline-sm uppercase tracking-wider text-on-surface">CineScale</span></div>
+        <div class="md:col-span-8 flex flex-wrap items-center justify-start md:justify-end gap-space-md"><span
+            class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Certified
+            Formats:</span><span
+            class="px-space-sm py-space-xs rounded bg-surface-container border border-surface-container-high font-label-sm text-label-sm tracking-widest uppercase text-tertiary">IMAX
+            with Laser</span><span
+            class="px-space-sm py-space-xs rounded bg-surface-container border border-surface-container-high font-label-sm text-label-sm tracking-widest uppercase text-tertiary">Dolby
+            Cinema</span><span
+            class="px-space-sm py-space-xs rounded bg-surface-container border border-surface-container-high font-label-sm text-label-sm tracking-widest uppercase text-tertiary">4DX
+            ScreenX</span></div>
+      </div>
+      <div
+        class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md font-body-sm text-body-sm text-on-surface-variant">
+        <p>© 2025 CineScale Theatres Corporation. All Rights Reserved. Theatrical Exhibition License No. 4920/VN-CINEMA.
+        </p>
+        <div class="flex items-center gap-space-lg"><a class="hover:text-on-surface transition-colors" href="#">Privacy
+            Policy</a><a class="hover:text-on-surface transition-colors" href="#">Terms of Ticketing</a><a
+            class="hover:text-on-surface transition-colors" href="#">VIP Box Services</a><a
+            class="hover:text-on-surface transition-colors" href="#">Auditorium Standards</a></div>
+      </div>
+    </div>
+  </footer>
+  <script>
+    function copyBookingRef() {
+      const ref = document.getElementById('bookingRef')?.textContent?.trim() || 'CS-892401-IMX';
+      navigator.clipboard.writeText(ref);
+      const fb = document.getElementById('copyFeedback');
+      if (fb) {
+        fb.classList.remove('hidden');
+        setTimeout(() => fb.classList.add('hidden'), 2000);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      let confirmed = {};
+      try {
+        const raw = localStorage.getItem('cinescale_confirmed');
+        if (raw) confirmed = JSON.parse(raw);
+      } catch (e) { console.error(e); }
+
+      const orderId = confirmed.orderId || 'CS-892401';
+      const email = confirmed.recipient?.email || 'alex.tran@example.com';
+      const total = confirmed.totalPaid || '34.00';
+      const movie = confirmed.movie || 'Dune: Part Two';
+      const seats = confirmed.seats || 'Row E • E07, E08';
+
+      const elOrderId = document.getElementById('confirm-order-id');
+      const elEmail = document.getElementById('confirm-order-email');
+      const elTotal = document.getElementById('confirm-order-total');
+      const elMovie = document.getElementById('pass-movie-title');
+      const elSeatsNums = document.getElementById('pass-seat-nums');
+
+      if (elOrderId) elOrderId.textContent = `Order #${orderId}`;
+      const poster = confirmed.posterUrl || confirmed.movie?.posterUrl;
+      const elPoster = document.getElementById('pass-movie-poster');
+      if (elPoster && poster) {
+        elPoster.src = poster;
+      }
+      if (elEmail) elEmail.textContent = email;
+      if (elTotal) elTotal.textContent = `$${parseFloat(total).toFixed(2)}`;
+      if (elMovie) elMovie.textContent = movie;
+      if (elSeatsNums && seats.includes('•')) {
+        const parts = seats.split('•');
+        elSeatsNums.textContent = parts[1].trim();
+      }
+
+      // Bind PDF Print button
+      const allButtons = document.querySelectorAll('button');
+      allButtons.forEach(btn => {
+        const text = btn.textContent.trim().toLowerCase();
+        if (text.includes('pdf pass')) {
+          btn.addEventListener('click', () => {
+            window.print();
+          });
+        } else if (text.includes('apple wallet') || text.includes('google wallet')) {
+          btn.addEventListener('click', () => {
+            alert('🎟️ Ticket Pass added to your Mobile Wallet successfully!');
+          });
+        } else if (text.includes('add calendar')) {
+          btn.addEventListener('click', () => {
+            alert('📅 Event added to your calendar: Dune: Part Two at CineScale!');
+          });
+        } else if (text.includes('send pass')) {
+          btn.addEventListener('click', () => {
+            const shareInput = document.querySelector('input[placeholder="companion.email@example.com"]');
+            const compEmail = shareInput ? shareInput.value.trim() : '';
+            if (compEmail) {
+              alert(`✉️ Ticket pass has been shared with ${compEmail}!`);
+              if (shareInput) shareInput.value = '';
+            } else {
+              alert('Please enter a companion email or phone number.');
+            }
+          });
+        }
+      });
+    });
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,151 @@
+// This is your Prisma schema file for CineScale Cinema Platform
+// Configured for MySQL 8.0+ and Amazon RDS MySQL
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Movie {
+  id           String     @id @default(uuid()) @db.VarChar(64)
+  title        String     @db.VarChar(255)
+  slug         String     @unique @db.VarChar(255)
+  synopsis     String     @db.Text
+  posterUrl    String     @map("poster_url") @db.Text
+  backdropUrl  String?    @map("backdrop_url") @db.Text
+  director     String     @db.VarChar(255)
+  cast         String     @db.Text
+  runtimeMins  Int        @map("runtime_mins")
+  rating       String     @db.VarChar(16) // T13, T16, T18, P
+  genre        String     @db.VarChar(255)
+  formatTags   String     @map("format_tags") @db.VarChar(255) // "IMAX Laser, Dolby Atmos, 4DX"
+  releaseDate  String     @map("release_date") @db.VarChar(32)
+  isNowShowing Boolean    @default(true) @map("is_now_showing")
+  createdAt    DateTime?  @default(now()) @map("created_at")
+
+  showtimes    Showtime[]
+
+  @@map("movies")
+}
+
+model CinemaHall {
+  id         String     @id @default(uuid()) @db.VarChar(64)
+  name       String     @db.VarChar(128) // "Grand Hall 01"
+  format     String     @db.VarChar(128) // "IMAX with Laser"
+  totalSeats Int        @default(112) @map("total_seats")
+  createdAt  DateTime?  @default(now()) @map("created_at")
+
+  showtimes  Showtime[]
+  seats      Seat[]
+
+  @@map("cinema_halls")
+}
+
+model Seat {
+  id        String     @db.VarChar(32) // "A01", "E07", "H01", "CP1"
+  hallId    String     @db.VarChar(64)
+  row       String     @map("seat_row") @db.VarChar(8) // "A", "B", ... "H"
+  num       String     @map("seat_num") @db.VarChar(8) // "01", "07"
+  type      String     @map("seat_type") @db.VarChar(16) // "STANDARD", "VIP", "COUPLE"
+  price     Float      @db.Double // 7.50, 10.50, 18.00
+
+  hall      CinemaHall @relation(fields: [hallId], references: [id], onDelete: Cascade)
+
+  @@id([id, hallId])
+  @@index([hallId])
+  @@map("seats")
+}
+
+model Showtime {
+  id          String        @id @default(uuid()) @db.VarChar(64)
+  movieId     String        @map("movie_id") @db.VarChar(64)
+  hallId      String        @map("hall_id") @db.VarChar(64)
+  date        String        @map("show_date") @db.VarChar(32) // "Thu, Oct 22"
+  time        String        @map("show_time") @db.VarChar(16) // "17:15"
+  surcharge   Float         @default(2.00) @db.Double
+
+  movie       Movie         @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  hall        CinemaHall    @relation(fields: [hallId], references: [id], onDelete: Cascade)
+  bookings    Booking[]
+  bookedSeats BookingSeat[]
+
+  @@index([movieId])
+  @@index([hallId])
+  @@map("showtimes")
+}
+
+model Concession {
+  id          String              @id @db.VarChar(32) // "fnb-1", "fnb-2"
+  name        String              @db.VarChar(255)
+  description String              @db.VarChar(512)
+  price       Float               @db.Double
+  category    String              @default("COMBO") @db.VarChar(64)
+  imageUrl    String?             @map("image_url") @db.Text
+  isAvailable Boolean             @default(true) @map("is_available")
+  orders      BookingConcession[]
+
+  @@map("concessions")
+}
+
+model Booking {
+  id            String              @id @default(uuid()) @db.VarChar(64)
+  orderId       String              @unique @map("order_id") @db.VarChar(32) // "CS-892401"
+  showtimeId    String              @map("showtime_id") @db.VarChar(64)
+  customerName  String              @map("customer_name") @db.VarChar(255)
+  customerEmail String              @map("customer_email") @db.VarChar(255)
+  customerPhone String              @map("customer_phone") @db.VarChar(64)
+  ticketsTotal  Float               @map("tickets_total") @db.Double
+  fnbTotal      Float               @default(0.0) @map("fnb_total") @db.Double
+  discount      Float               @default(0.0) @db.Double
+  totalAmount   Float               @map("total_amount") @db.Double
+  status        String              @default("PENDING") @db.VarChar(32) // PENDING, CONFIRMED, CANCELLED
+  paymentMethod String              @default("CARD") @map("payment_method") @db.VarChar(32) // CARD, MOMO, APPLE_PAY, SHOPEEPAY
+  createdAt     DateTime            @default(now()) @map("created_at")
+  expiresAt     DateTime?           @map("expires_at")
+
+  showtime      Showtime            @relation(fields: [showtimeId], references: [id], onDelete: Cascade)
+  seats         BookingSeat[]
+  concessions   BookingConcession[]
+
+  @@index([showtimeId])
+  @@index([customerEmail])
+  @@map("bookings")
+}
+
+model BookingSeat {
+  id          String    @id @default(uuid()) @db.VarChar(64)
+  bookingId   String    @map("booking_id") @db.VarChar(64)
+  showtimeId  String    @map("showtime_id") @db.VarChar(64)
+  seatId      String    @map("seat_id") @db.VarChar(32) // "E07", "E08"
+  status      String    @default("HOLDING") @db.VarChar(32) // HOLDING, BOOKED
+  price       Float     @db.Double
+  lockedUntil DateTime? @map("locked_until") // Holds seat for 5-10 mins (Principle #2)
+
+  booking     Booking   @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  showtime    Showtime  @relation(fields: [showtimeId], references: [id], onDelete: Cascade)
+
+  // Principle #2: Unique constraint at database level strictly guarantees NO TWO USERS CAN BOOK THE SAME SEAT!
+  @@unique([showtimeId, seatId], map: "uq_showtime_seat")
+  @@index([bookingId])
+  @@index([lockedUntil])
+  @@map("booking_seats")
+}
+
+model BookingConcession {
+  id           String      @id @default(uuid()) @db.VarChar(64)
+  bookingId    String      @map("booking_id") @db.VarChar(64)
+  itemId       String      @map("concession_id") @db.VarChar(32)
+  name         String      @db.VarChar(255)
+  qty          Int         @default(1)
+  price        Float       @db.Double
+
+  booking      Booking     @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  concession   Concession? @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId])
+  @@map("booking_concessions")
+}
